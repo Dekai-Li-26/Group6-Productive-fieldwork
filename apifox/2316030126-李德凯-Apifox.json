@@ -1,0 +1,2684 @@
+{
+  "apifoxProject": "1.0.0",
+  "$schema": {
+    "app": "apifox",
+    "type": "project",
+    "version": "1.2.0"
+  },
+  "info": {
+    "name": "Day06 Spring Boot 图书增删改查",
+    "description": "",
+    "mockRule": {
+      "rules": [],
+      "enableSystemRule": true
+    }
+  },
+  "projectSetting": {
+    "id": "9232837",
+    "auth": {},
+    "securityScheme": {},
+    "gateway": [],
+    "language": "zh-CN",
+    "apiStatuses": [
+      "developing",
+      "testing",
+      "released",
+      "deprecated"
+    ],
+    "mockSettings": {},
+    "preProcessors": [],
+    "postProcessors": [],
+    "advancedSettings": {
+      "allowAutomationWriteAutomationCreatedSprintBranch": true,
+      "enableJsonc": false,
+      "enableBigint": false,
+      "responseValidate": true,
+      "enableTestScenarioSetting": false,
+      "enableYAPICompatScript": false,
+      "isDefaultUrlEncoding": 2,
+      "publishedDocUrlRules": {
+        "defaultRule": "RESOURCE_KEY_ONLY",
+        "resourceKeyStandard": "NEW",
+        "enableHierarchicalSlug": false
+      }
+    },
+    "initialDisabledMockIds": [],
+    "servers": [
+      {
+        "id": "default",
+        "name": "默认服务",
+        "moduleId": 9107407
+      },
+      {
+        "id": "9110391",
+        "name": "默认服务",
+        "moduleId": 9110391
+      }
+    ],
+    "cloudMock": {
+      "enable": false,
+      "security": "free",
+      "tokenKey": "apifoxToken",
+      "isCreatedAutomaticallyByDefaultConfigFromAdmin": true
+    }
+  },
+  "apiCollection": [
+    {
+      "name": "根目录",
+      "id": 102497404,
+      "auth": {},
+      "securityScheme": {},
+      "parentId": 0,
+      "serverId": "",
+      "description": "",
+      "identityPattern": {
+        "httpApi": {
+          "type": "methodAndPath",
+          "bodyType": "",
+          "fields": []
+        }
+      },
+      "shareSettings": {},
+      "visibility": "SHARED",
+      "moduleId": 9107407,
+      "preProcessors": [
+        {
+          "id": "inheritProcessors",
+          "type": "inheritProcessors",
+          "data": {}
+        }
+      ],
+      "postProcessors": [
+        {
+          "id": "inheritProcessors",
+          "type": "inheritProcessors",
+          "data": {}
+        }
+      ],
+      "inheritPostProcessors": {},
+      "inheritPreProcessors": {},
+      "items": [
+        {
+          "name": "图书",
+          "id": 102497406,
+          "auth": {},
+          "securityScheme": {},
+          "parentId": 0,
+          "serverId": "",
+          "description": "",
+          "identityPattern": {
+            "httpApi": {
+              "type": "inherit",
+              "bodyType": "",
+              "fields": []
+            }
+          },
+          "shareSettings": {},
+          "visibility": "INHERITED",
+          "moduleId": 9107407,
+          "preProcessors": [
+            {
+              "id": "inheritProcessors",
+              "type": "inheritProcessors",
+              "data": {}
+            }
+          ],
+          "postProcessors": [
+            {
+              "id": "inheritProcessors",
+              "type": "inheritProcessors",
+              "data": {}
+            }
+          ],
+          "inheritPostProcessors": {},
+          "inheritPreProcessors": {},
+          "items": [
+            {
+              "name": "查询全部图书",
+              "api": {
+                "id": "552118992",
+                "method": "get",
+                "path": "/book/list",
+                "parameters": {
+                  "path": [],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "125129676",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339361177"
+                    },
+                    "itemSchema": {},
+                    "description": "查询成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": false,
+                  "additionalContentTypes": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "listBooks",
+                "sourceUrl": "",
+                "ordering": 6,
+                "cases": [
+                  {
+                    "id": 445286931,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "125129676",
+                    "parameters": {
+                      "path": [],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "type": "none",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9107407,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9107407,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "按编号查询图书",
+              "api": {
+                "id": "552118993",
+                "method": "get",
+                "path": "/book/{id}",
+                "parameters": {
+                  "path": [
+                    {
+                      "id": "id#0",
+                      "name": "id",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "1",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      },
+                      "omitGeneratedExample": false
+                    }
+                  ],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "174673562",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339361176"
+                    },
+                    "itemSchema": {},
+                    "description": "查询成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  },
+                  {
+                    "id": "147052234",
+                    "code": "404",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339361179"
+                    },
+                    "itemSchema": {},
+                    "description": "图书不存在",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": false,
+                  "additionalContentTypes": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "getBook",
+                "sourceUrl": "",
+                "ordering": 12,
+                "cases": [
+                  {
+                    "id": 445286932,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "174673562",
+                    "parameters": {
+                      "path": [
+                        {
+                          "id": "id#0",
+                          "relatedId": "id#0",
+                          "relatedName": "id",
+                          "name": "id",
+                          "value": "1",
+                          "enable": true
+                        }
+                      ],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "type": "none",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9107407,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9107407,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "修改图书",
+              "api": {
+                "id": "552118994",
+                "method": "put",
+                "path": "/book/{id}",
+                "parameters": {
+                  "path": [
+                    {
+                      "id": "id#0",
+                      "name": "id",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "1",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      },
+                      "omitGeneratedExample": false
+                    }
+                  ],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "109614072",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339361176"
+                    },
+                    "itemSchema": {},
+                    "description": "修改成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  },
+                  {
+                    "id": "138959229",
+                    "code": "404",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339361179"
+                    },
+                    "itemSchema": {},
+                    "description": "图书不存在",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/339361175"
+                  },
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": [],
+                  "examples": [
+                    {
+                      "value": "{\n    \"name\": \"Java基础\",\n    \"author\": \"测试\",\n    \"price\": 25\n}",
+                      "mediaType": "application/json",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "updateBook",
+                "sourceUrl": "",
+                "ordering": 18,
+                "cases": [
+                  {
+                    "id": 445286933,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "109614072",
+                    "parameters": {
+                      "path": [
+                        {
+                          "id": "id#0",
+                          "relatedId": "id#0",
+                          "relatedName": "id",
+                          "name": "id",
+                          "value": "1",
+                          "enable": true
+                        }
+                      ],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\n    \"name\": \"Java基础\",\n    \"author\": \"测试\",\n    \"price\": 25\n}",
+                      "type": "application/json",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9107407,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9107407,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "删除图书",
+              "api": {
+                "id": "552118995",
+                "method": "delete",
+                "path": "/book/{id}",
+                "parameters": {
+                  "path": [
+                    {
+                      "id": "id#0",
+                      "name": "id",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "4",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      },
+                      "omitGeneratedExample": false
+                    }
+                  ],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "187952168",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339361178"
+                    },
+                    "itemSchema": {},
+                    "description": "删除成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  },
+                  {
+                    "id": "104682749",
+                    "code": "404",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339361179"
+                    },
+                    "itemSchema": {},
+                    "description": "图书不存在",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": false,
+                  "additionalContentTypes": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "deleteBook",
+                "sourceUrl": "",
+                "ordering": 24,
+                "cases": [
+                  {
+                    "id": 445286934,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "187952168",
+                    "parameters": {
+                      "path": [
+                        {
+                          "id": "id#0",
+                          "relatedId": "id#0",
+                          "relatedName": "id",
+                          "name": "id",
+                          "value": "4",
+                          "enable": true
+                        }
+                      ],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "type": "none",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9107407,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9107407,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "新增图书",
+              "api": {
+                "id": "552118996",
+                "method": "post",
+                "path": "/book",
+                "parameters": {
+                  "path": [],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "161255257",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339361176"
+                    },
+                    "itemSchema": {},
+                    "description": "新增成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  },
+                  {
+                    "id": "182383886",
+                    "code": "400",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339361179"
+                    },
+                    "itemSchema": {},
+                    "description": "请求参数不合法",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/339361175"
+                  },
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": [],
+                  "examples": [
+                    {
+                      "value": "{\n    \"name\": \"测试图书\",\n    \"author\": \"李德凯\",\n    \"price\": 50\n}",
+                      "mediaType": "application/json",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "addBook",
+                "sourceUrl": "",
+                "ordering": 30,
+                "cases": [
+                  {
+                    "id": 445286935,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "161255257",
+                    "parameters": {
+                      "path": [],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\n    \"name\": \"测试图书\",\n    \"author\": \"李德凯\",\n    \"price\": 50\n}",
+                      "type": "application/json",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9107407,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9107407,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "根目录",
+      "id": 102532634,
+      "auth": {},
+      "securityScheme": {},
+      "parentId": 0,
+      "serverId": "",
+      "description": "",
+      "identityPattern": {
+        "httpApi": {
+          "type": "methodAndPath",
+          "bodyType": "",
+          "fields": []
+        }
+      },
+      "shareSettings": {},
+      "visibility": "SHARED",
+      "moduleId": 9110391,
+      "preProcessors": [
+        {
+          "id": "inheritProcessors",
+          "type": "inheritProcessors",
+          "data": {}
+        }
+      ],
+      "postProcessors": [
+        {
+          "id": "inheritProcessors",
+          "type": "inheritProcessors",
+          "data": {}
+        }
+      ],
+      "inheritPostProcessors": {},
+      "inheritPreProcessors": {},
+      "items": [
+        {
+          "name": "图书",
+          "id": 102532635,
+          "auth": {},
+          "securityScheme": {},
+          "parentId": 0,
+          "serverId": "",
+          "description": "",
+          "identityPattern": {
+            "httpApi": {
+              "type": "inherit",
+              "bodyType": "",
+              "fields": []
+            }
+          },
+          "shareSettings": {},
+          "visibility": "INHERITED",
+          "moduleId": 9110391,
+          "preProcessors": [
+            {
+              "id": "inheritProcessors",
+              "type": "inheritProcessors",
+              "data": {}
+            }
+          ],
+          "postProcessors": [
+            {
+              "id": "inheritProcessors",
+              "type": "inheritProcessors",
+              "data": {}
+            }
+          ],
+          "inheritPostProcessors": {},
+          "inheritPreProcessors": {},
+          "items": [
+            {
+              "name": "条件查询图书",
+              "api": {
+                "id": "552325311",
+                "method": "get",
+                "path": "/book/list",
+                "parameters": {
+                  "path": [],
+                  "query": [
+                    {
+                      "id": "r9uKm1j1aQ",
+                      "name": "name",
+                      "required": false,
+                      "enable": true,
+                      "description": "图书名称，模糊查询",
+                      "example": "Java",
+                      "type": "string",
+                      "schema": {
+                        "type": "string"
+                      },
+                      "omitGeneratedExample": false
+                    },
+                    {
+                      "id": "4IeqKZ4JG7",
+                      "name": "author",
+                      "required": false,
+                      "enable": true,
+                      "description": "作者，模糊查询",
+                      "example": "测试",
+                      "type": "string",
+                      "schema": {
+                        "type": "string"
+                      },
+                      "omitGeneratedExample": false
+                    },
+                    {
+                      "id": "Kp99JlhIbP",
+                      "name": "status",
+                      "required": false,
+                      "enable": true,
+                      "description": "状态：1上架，0下架",
+                      "example": "1",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      },
+                      "omitGeneratedExample": false
+                    },
+                    {
+                      "id": "9R0mnpWy7W",
+                      "name": "publishDateStart",
+                      "required": false,
+                      "enable": true,
+                      "description": "出版日期开始，yyyy-MM-dd",
+                      "example": "2024-01-01",
+                      "type": "string",
+                      "schema": {
+                        "type": "string"
+                      },
+                      "omitGeneratedExample": false
+                    },
+                    {
+                      "id": "K764QPBYma",
+                      "name": "publishDateEnd",
+                      "required": false,
+                      "enable": true,
+                      "description": "出版日期结束，yyyy-MM-dd",
+                      "example": "2024-12-31",
+                      "type": "string",
+                      "schema": {
+                        "type": "string"
+                      },
+                      "omitGeneratedExample": false
+                    },
+                    {
+                      "id": "XIFWp4XuAk",
+                      "name": "createTimeStart",
+                      "required": false,
+                      "enable": true,
+                      "description": "创建时间开始，yyyy-MM-dd HH:mm:ss",
+                      "example": "2026-12-27 00:00:00",
+                      "type": "string",
+                      "schema": {
+                        "type": "string"
+                      },
+                      "omitGeneratedExample": false
+                    },
+                    {
+                      "id": "jSNUQBoGpL",
+                      "name": "createTimeEnd",
+                      "required": false,
+                      "enable": true,
+                      "description": "创建时间结束，yyyy-MM-dd HH:mm:ss",
+                      "example": "2026-12-27 23:59:59",
+                      "type": "string",
+                      "schema": {
+                        "type": "string"
+                      },
+                      "omitGeneratedExample": false
+                    }
+                  ],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "160624335",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499093"
+                    },
+                    "itemSchema": {},
+                    "description": "查询成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": false,
+                  "additionalContentTypes": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "listBooks",
+                "sourceUrl": "",
+                "ordering": 6,
+                "cases": [
+                  {
+                    "id": 445486076,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "160624335",
+                    "parameters": {
+                      "path": [],
+                      "query": [
+                        {
+                          "id": "CJfged165V",
+                          "relatedId": "r9uKm1j1aQ",
+                          "relatedName": "name",
+                          "name": "name",
+                          "type": "string",
+                          "value": "Java",
+                          "enable": true,
+                          "description": "图书名称，模糊查询",
+                          "isDelete": false
+                        },
+                        {
+                          "id": "4ahhhmOQs5",
+                          "relatedId": "4IeqKZ4JG7",
+                          "relatedName": "author",
+                          "name": "author",
+                          "type": "string",
+                          "value": "测试",
+                          "enable": true,
+                          "description": "作者，模糊查询",
+                          "isDelete": false
+                        },
+                        {
+                          "id": "8F6i3XrS0O",
+                          "relatedId": "Kp99JlhIbP",
+                          "relatedName": "status",
+                          "name": "status",
+                          "type": "integer",
+                          "value": "1",
+                          "enable": true,
+                          "description": "状态：1上架，0下架",
+                          "isDelete": false
+                        },
+                        {
+                          "id": "qjy0RUEEfF",
+                          "relatedId": "9R0mnpWy7W",
+                          "relatedName": "publishDateStart",
+                          "name": "publishDateStart",
+                          "type": "string",
+                          "value": "2024-01-01",
+                          "enable": true,
+                          "description": "出版日期开始，yyyy-MM-dd",
+                          "isDelete": false
+                        },
+                        {
+                          "id": "HIMJ9h8H0g",
+                          "relatedId": "K764QPBYma",
+                          "relatedName": "publishDateEnd",
+                          "name": "publishDateEnd",
+                          "type": "string",
+                          "value": "2024-12-31",
+                          "enable": true,
+                          "description": "出版日期结束，yyyy-MM-dd",
+                          "isDelete": false
+                        },
+                        {
+                          "id": "ejOnm7ao5f",
+                          "relatedId": "XIFWp4XuAk",
+                          "relatedName": "createTimeStart",
+                          "name": "createTimeStart",
+                          "type": "string",
+                          "value": "2026-12-27 00:00:00",
+                          "enable": true,
+                          "description": "创建时间开始，yyyy-MM-dd HH:mm:ss",
+                          "isDelete": false
+                        },
+                        {
+                          "id": "bn48vuWyyF",
+                          "relatedId": "jSNUQBoGpL",
+                          "relatedName": "createTimeEnd",
+                          "name": "createTimeEnd",
+                          "type": "string",
+                          "value": "2026-12-27 23:59:59",
+                          "enable": true,
+                          "description": "创建时间结束，yyyy-MM-dd HH:mm:ss",
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "type": "none",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9110391,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9110391,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "按状态统计图书数量",
+              "api": {
+                "id": "552325312",
+                "method": "get",
+                "path": "/book/status-count",
+                "parameters": {
+                  "path": [],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "164149770",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499094"
+                    },
+                    "itemSchema": {},
+                    "description": "统计成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": false,
+                  "additionalContentTypes": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "countBooksByStatus",
+                "sourceUrl": "",
+                "ordering": 12,
+                "cases": [
+                  {
+                    "id": 445486077,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "164149770",
+                    "parameters": {
+                      "path": [],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "type": "none",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9110391,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9110391,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "按编号查询图书",
+              "api": {
+                "id": "552325313",
+                "method": "get",
+                "path": "/book/{id}",
+                "parameters": {
+                  "path": [
+                    {
+                      "id": "id#0",
+                      "name": "id",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "1",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      },
+                      "omitGeneratedExample": false
+                    }
+                  ],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "132507397",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499092"
+                    },
+                    "itemSchema": {},
+                    "description": "查询成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  },
+                  {
+                    "id": "165309483",
+                    "code": "404",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499096"
+                    },
+                    "itemSchema": {},
+                    "description": "图书不存在",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": false,
+                  "additionalContentTypes": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "getBook",
+                "sourceUrl": "",
+                "ordering": 18,
+                "cases": [
+                  {
+                    "id": 445486078,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "132507397",
+                    "parameters": {
+                      "path": [
+                        {
+                          "id": "id#0",
+                          "relatedId": "id#0",
+                          "relatedName": "id",
+                          "name": "id",
+                          "value": "1",
+                          "enable": true
+                        }
+                      ],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "type": "none",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9110391,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9110391,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "修改图书",
+              "api": {
+                "id": "552325314",
+                "method": "put",
+                "path": "/book/{id}",
+                "parameters": {
+                  "path": [
+                    {
+                      "id": "id#0",
+                      "name": "id",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "1",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      },
+                      "omitGeneratedExample": false
+                    }
+                  ],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "141969652",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499092"
+                    },
+                    "itemSchema": {},
+                    "description": "修改成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  },
+                  {
+                    "id": "104892942",
+                    "code": "404",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499096"
+                    },
+                    "itemSchema": {},
+                    "description": "图书不存在",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/339499090"
+                  },
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": [],
+                  "examples": [
+                    {
+                      "value": "{\n    \"name\": \"Java基础\",\n    \"author\": \"测试\",\n    \"price\": 25,\n    \"stock\": 10,\n    \"status\": 1\n}",
+                      "mediaType": "application/json",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "updateBook",
+                "sourceUrl": "",
+                "ordering": 24,
+                "cases": [
+                  {
+                    "id": 445486079,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "141969652",
+                    "parameters": {
+                      "path": [
+                        {
+                          "id": "id#0",
+                          "relatedId": "id#0",
+                          "relatedName": "id",
+                          "name": "id",
+                          "value": "1",
+                          "enable": true
+                        }
+                      ],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\n    \"name\": \"Java基础\",\n    \"author\": \"测试\",\n    \"price\": 25,\n    \"stock\": 10,\n    \"status\": 1\n}",
+                      "type": "application/json",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9110391,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9110391,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "删除图书",
+              "api": {
+                "id": "552325315",
+                "method": "delete",
+                "path": "/book/{id}",
+                "parameters": {
+                  "path": [
+                    {
+                      "id": "id#0",
+                      "name": "id",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "4",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      },
+                      "omitGeneratedExample": false
+                    }
+                  ],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "192233449",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499095"
+                    },
+                    "itemSchema": {},
+                    "description": "删除成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  },
+                  {
+                    "id": "150727491",
+                    "code": "404",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499096"
+                    },
+                    "itemSchema": {},
+                    "description": "图书不存在",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": false,
+                  "additionalContentTypes": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "deleteBook",
+                "sourceUrl": "",
+                "ordering": 30,
+                "cases": [
+                  {
+                    "id": 445486080,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "192233449",
+                    "parameters": {
+                      "path": [
+                        {
+                          "id": "id#0",
+                          "relatedId": "id#0",
+                          "relatedName": "id",
+                          "name": "id",
+                          "value": "4",
+                          "enable": true
+                        }
+                      ],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "type": "none",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9110391,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9110391,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "新增图书",
+              "api": {
+                "id": "552325316",
+                "method": "post",
+                "path": "/book",
+                "parameters": {
+                  "path": [],
+                  "query": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {},
+                "responses": [
+                  {
+                    "id": "109878247",
+                    "code": "200",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499092"
+                    },
+                    "itemSchema": {},
+                    "description": "新增成功",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  },
+                  {
+                    "id": "127802358",
+                    "code": "400",
+                    "headers": [],
+                    "jsonSchema": {
+                      "$ref": "#/definitions/339499096"
+                    },
+                    "itemSchema": {},
+                    "description": "请求参数不合法",
+                    "contentType": "json",
+                    "mediaType": "application/json",
+                    "oasExtensions": ""
+                  }
+                ],
+                "responseExamples": [],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "$ref": "#/definitions/339499090"
+                  },
+                  "mediaType": "application/json",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": [],
+                  "examples": [
+                    {
+                      "value": "{\n    \"name\": \"测试图书\",\n    \"author\": \"李德凯\",\n    \"price\": 50,\n    \"isbn\": \"978-7-111-00004-2\",\n    \"publisher\": \"测试出版社\",\n    \"publishDate\": \"2026-01-01\",\n    \"categoryId\": 2,\n    \"stock\": 3,\n    \"status\": 1\n}",
+                      "mediaType": "application/json",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "",
+                "tags": [
+                  "图书"
+                ],
+                "status": "released",
+                "serverId": "",
+                "operationId": "addBook",
+                "sourceUrl": "",
+                "ordering": 36,
+                "cases": [
+                  {
+                    "id": 445486081,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "109878247",
+                    "parameters": {
+                      "path": [],
+                      "query": [],
+                      "cookie": [],
+                      "header": []
+                    },
+                    "commonParameters": {},
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\n    \"name\": \"测试图书\",\n    \"author\": \"李德凯\",\n    \"price\": 50,\n    \"isbn\": \"978-7-111-00004-2\",\n    \"publisher\": \"测试出版社\",\n    \"publishDate\": \"2026-01-01\",\n    \"categoryId\": 2,\n    \"stock\": 3,\n    \"status\": 1\n}",
+                      "type": "application/json",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {}
+                    },
+                    "requestResult": null,
+                    "visibility": "INHERITED",
+                    "moduleId": 9110391,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    },
+                    "inheritPreProcessors": {
+                      "enable": {},
+                      "defaultEnable": {}
+                    }
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9110391,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "socketCollection": [],
+  "docCollection": [],
+  "webSocketCollection": [],
+  "socketIOCollection": [],
+  "mcpClientCollection": [],
+  "responseCollection": [
+    {
+      "_databaseId": 10678779,
+      "updatedAt": "2026-12-25T09:03:41.000Z",
+      "id": 10678779,
+      "name": "根目录",
+      "type": "root",
+      "children": [],
+      "moduleId": 9107407,
+      "parentId": 0,
+      "ordering": [],
+      "items": []
+    },
+    {
+      "_databaseId": 10682368,
+      "updatedAt": "2026-12-27T06:21:10.000Z",
+      "id": 10682368,
+      "name": "根目录",
+      "type": "root",
+      "children": [],
+      "moduleId": 9110391,
+      "parentId": 0,
+      "ordering": [],
+      "items": []
+    }
+  ],
+  "schemaCollection": [
+    {
+      "id": 22343743,
+      "name": "根目录",
+      "visibility": "SHARED",
+      "moduleId": 9107407,
+      "items": [
+        {
+          "name": "Book",
+          "displayName": "",
+          "id": "#/definitions/339361175",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "examples": [
+                    1
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "examples": [
+                    "Java基础"
+                  ]
+                },
+                "author": {
+                  "type": "string",
+                  "examples": [
+                    "测试"
+                  ]
+                },
+                "price": {
+                  "type": "number",
+                  "format": "double",
+                  "examples": [
+                    20
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "author",
+                "price"
+              ],
+              "x-apifox-orders": [
+                "id",
+                "name",
+                "author",
+                "price"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9107407
+        },
+        {
+          "name": "ResultBook",
+          "displayName": "",
+          "id": "#/definitions/339361176",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "examples": [
+                    200
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "examples": [
+                    "success"
+                  ]
+                },
+                "data": {
+                  "$ref": "#/definitions/339361175"
+                }
+              },
+              "x-apifox-orders": [
+                "code",
+                "message",
+                "data"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9107407
+        },
+        {
+          "name": "ResultListBook",
+          "displayName": "",
+          "id": "#/definitions/339361177",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "examples": [
+                    200
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "examples": [
+                    "success"
+                  ]
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/339361175"
+                  }
+                }
+              },
+              "x-apifox-orders": [
+                "code",
+                "message",
+                "data"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9107407
+        },
+        {
+          "name": "ResultBoolean",
+          "displayName": "",
+          "id": "#/definitions/339361178",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "examples": [
+                    200
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "examples": [
+                    "success"
+                  ]
+                },
+                "data": {
+                  "type": "boolean",
+                  "examples": [
+                    true
+                  ]
+                }
+              },
+              "x-apifox-orders": [
+                "code",
+                "message",
+                "data"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9107407
+        },
+        {
+          "name": "ResultVoid",
+          "displayName": "",
+          "id": "#/definitions/339361179",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "examples": [
+                    400
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "examples": [
+                    "书名不能为空"
+                  ]
+                },
+                "data": {
+                  "type": "null",
+                  "examples": [
+                    null
+                  ]
+                }
+              },
+              "x-apifox-orders": [
+                "code",
+                "message",
+                "data"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9107407
+        }
+      ]
+    },
+    {
+      "id": 22350365,
+      "name": "根目录",
+      "visibility": "SHARED",
+      "moduleId": 9110391,
+      "items": [
+        {
+          "name": "Book",
+          "displayName": "",
+          "id": "#/definitions/339499090",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "examples": [
+                    1
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "examples": [
+                    "Java基础"
+                  ]
+                },
+                "author": {
+                  "type": "string",
+                  "examples": [
+                    "测试"
+                  ]
+                },
+                "price": {
+                  "type": "number",
+                  "format": "double",
+                  "examples": [
+                    20
+                  ]
+                },
+                "isbn": {
+                  "type": "string",
+                  "examples": [
+                    "978-7-111-00001-1"
+                  ]
+                },
+                "publisher": {
+                  "type": "string",
+                  "examples": [
+                    "机械工业出版社"
+                  ]
+                },
+                "publishDate": {
+                  "type": "string",
+                  "format": "date",
+                  "examples": [
+                    "2024-01-01"
+                  ]
+                },
+                "categoryId": {
+                  "type": "integer",
+                  "examples": [
+                    1
+                  ]
+                },
+                "stock": {
+                  "type": "integer",
+                  "examples": [
+                    10
+                  ]
+                },
+                "status": {
+                  "type": "integer",
+                  "examples": [
+                    1
+                  ]
+                },
+                "isDeleted": {
+                  "type": "integer",
+                  "examples": [
+                    0
+                  ]
+                },
+                "createTime": {
+                  "type": "string",
+                  "examples": [
+                    "2026-12-27T10:00:00"
+                  ]
+                },
+                "updateTime": {
+                  "type": "string",
+                  "examples": [
+                    "2026-12-27T10:00:00"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "author",
+                "price"
+              ],
+              "x-apifox-orders": [
+                "id",
+                "name",
+                "author",
+                "price",
+                "isbn",
+                "publisher",
+                "publishDate",
+                "categoryId",
+                "stock",
+                "status",
+                "isDeleted",
+                "createTime",
+                "updateTime"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9110391
+        },
+        {
+          "name": "BookStatusCount",
+          "displayName": "",
+          "id": "#/definitions/339499091",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "integer",
+                  "examples": [
+                    1
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "examples": [
+                    3
+                  ]
+                }
+              },
+              "x-apifox-orders": [
+                "status",
+                "count"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9110391
+        },
+        {
+          "name": "ResultBook",
+          "displayName": "",
+          "id": "#/definitions/339499092",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "examples": [
+                    200
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "examples": [
+                    "success"
+                  ]
+                },
+                "data": {
+                  "$ref": "#/definitions/339499090"
+                }
+              },
+              "x-apifox-orders": [
+                "code",
+                "message",
+                "data"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9110391
+        },
+        {
+          "name": "ResultListBook",
+          "displayName": "",
+          "id": "#/definitions/339499093",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "examples": [
+                    200
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "examples": [
+                    "success"
+                  ]
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/339499090"
+                  }
+                }
+              },
+              "x-apifox-orders": [
+                "code",
+                "message",
+                "data"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9110391
+        },
+        {
+          "name": "ResultListStatusCount",
+          "displayName": "",
+          "id": "#/definitions/339499094",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "examples": [
+                    200
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "examples": [
+                    "success"
+                  ]
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/339499091"
+                  }
+                }
+              },
+              "x-apifox-orders": [
+                "code",
+                "message",
+                "data"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9110391
+        },
+        {
+          "name": "ResultBoolean",
+          "displayName": "",
+          "id": "#/definitions/339499095",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "examples": [
+                    200
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "examples": [
+                    "success"
+                  ]
+                },
+                "data": {
+                  "type": "boolean",
+                  "examples": [
+                    true
+                  ]
+                }
+              },
+              "x-apifox-orders": [
+                "code",
+                "message",
+                "data"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9110391
+        },
+        {
+          "name": "ResultVoid",
+          "displayName": "",
+          "id": "#/definitions/339499096",
+          "description": "",
+          "schema": {
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "examples": [
+                    400
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "examples": [
+                    "书名不能为空"
+                  ]
+                },
+                "data": {
+                  "type": "null",
+                  "examples": [
+                    null
+                  ]
+                }
+              },
+              "x-apifox-orders": [
+                "code",
+                "message",
+                "data"
+              ]
+            }
+          },
+          "visibility": "INHERITED",
+          "moduleId": 9110391
+        }
+      ]
+    }
+  ],
+  "securitySchemeCollection": [
+    {
+      "id": 7530993,
+      "moduleId": 9107407,
+      "name": "根目录",
+      "items": [],
+      "ordering": []
+    },
+    {
+      "id": 7541827,
+      "moduleId": 9110391,
+      "name": "根目录",
+      "items": [],
+      "ordering": []
+    }
+  ],
+  "oasComponentCollection": [],
+  "requestCollection": [
+    {
+      "name": "根目录",
+      "children": [],
+      "ordering": [
+        "requestFolder.10937730"
+      ],
+      "items": []
+    }
+  ],
+  "apiTestCaseCollection": [
+    {
+      "id": 0,
+      "name": "Root",
+      "children": [],
+      "items": []
+    }
+  ],
+  "testCaseReferences": [],
+  "environments": [],
+  "commonScripts": [],
+  "databaseConnections": [],
+  "globalVariables": [],
+  "commonParameters": null,
+  "customFunctions": [],
+  "projectTestCaseCategories": [
+    {
+      "id": 15398271,
+      "name": "正向",
+      "description": "有效的输入和正确的预期结果,代表典型的用法。"
+    },
+    {
+      "id": 15398272,
+      "name": "负向",
+      "description": "消极的、无效的输入,如缺少字段、错误的类型、不支持的方法等。"
+    },
+    {
+      "id": 15398273,
+      "name": "边界值",
+      "description": "极端或边缘条件,如最大字符串长度、空值、零、null等"
+    },
+    {
+      "id": 15398274,
+      "name": "安全性",
+      "description": "可能暴露API安全性风险的测试用例。"
+    },
+    {
+      "id": 15398275,
+      "name": "其他",
+      "description": "其他未归属的测试用例。"
+    }
+  ],
+  "projectTestCaseTags": [
+    {
+      "id": 78875282,
+      "name": "仅传必要字段",
+      "description": "仅发送具有有效值的必填字段,省略所有可选字段,以测试最小有效请求。"
+    },
+    {
+      "id": 78875283,
+      "name": "语义合法",
+      "description": "使用语法正确且在业务逻辑或域上下文中也有意义的值。"
+    },
+    {
+      "id": 78875284,
+      "name": "覆盖枚举组合",
+      "description": "对所有枚举型参数,应用正交设计系统地构建参数及其枚举值的测试用例组合,专用于测试枚举覆盖率"
+    },
+    {
+      "id": 78875285,
+      "name": "其他正向",
+      "description": "提供符合API规范的真实有效的输入,产生正确和预期的结果。"
+    },
+    {
+      "id": 78875286,
+      "name": "缺失必填字段",
+      "description": "在请求主体或参数中省略一个或多个必需字段。"
+    },
+    {
+      "id": 78875287,
+      "name": "无效值",
+      "description": "提供的值类型和格式正确,但在逻辑上对该字段无效。"
+    },
+    {
+      "id": 78875288,
+      "name": "类型错误",
+      "description": "使用数据类型不正确的值,例如发送字符串而不是整数。"
+    },
+    {
+      "id": 78875289,
+      "name": "格式错误",
+      "description": "以不正确的格式提供值,例如,错误的日期模式,格式错误的电子邮件地址。"
+    },
+    {
+      "id": 78875290,
+      "name": "语义非法",
+      "description": "使用语法正确且格式正确的值,这些值在逻辑上不可能或违反域规则。"
+    },
+    {
+      "id": 78875291,
+      "name": "其他负向",
+      "description": "提供无效或意外的输入,应触发错误处理或拒绝API。"
+    },
+    {
+      "id": 78875292,
+      "name": "Null",
+      "description": "必须是 JSON 字面量 `null`(不是空的,也不是 \"null\")。"
+    },
+    {
+      "id": 78875293,
+      "name": "零值",
+      "description": "必须是数字字面值0。"
+    },
+    {
+      "id": 78875294,
+      "name": "空值",
+      "description": "必须是\"\"。"
+    },
+    {
+      "id": 78875295,
+      "name": "极大值",
+      "description": "Max/min值 - 为数字或日期字段提供精确的最小值和最大值。"
+    },
+    {
+      "id": 78875296,
+      "name": "极小值",
+      "description": "Max/min值 - 为数字或日期字段提供精确的最小值和最大值。"
+    },
+    {
+      "id": 78875297,
+      "name": "超出最大边界值",
+      "description": "过长/过短字符串 - 提供超出允许的最小或最大边界的值。"
+    },
+    {
+      "id": 78875298,
+      "name": "超出最小边界值",
+      "description": "过长/过短字符串 - 提供超出允许的最小或最大边界的值。"
+    },
+    {
+      "id": 78875299,
+      "name": "字符串过长",
+      "description": "超出范围的值 - 提供大于允许的最大长度或小于要求的最小长度的字符串。"
+    },
+    {
+      "id": 78875300,
+      "name": "字符串过短",
+      "description": "超出范围的值 - 提供大于允许的最大长度或小于要求的最小长度的字符串。"
+    },
+    {
+      "id": 78875301,
+      "name": "对象级别授权缺失",
+      "description": "对象级别授权缺失 - 用户在没有适当授权的情况下访问或操作数据对象。"
+    },
+    {
+      "id": 78875302,
+      "name": "访问控制",
+      "description": "基于角色、权限或属性来限制用户能访问哪些资源、能执行哪些操作"
+    },
+    {
+      "id": 78875303,
+      "name": "认证失败",
+      "description": "认证失败 - 认证薄弱、配置错误或被绕过,导致未授权访问。"
+    },
+    {
+      "id": 78875304,
+      "name": "SQL注入",
+      "description": "在输入字段中插入恶意SQL代码,测试是否存在SQL注入漏洞。"
+    },
+    {
+      "id": 78875305,
+      "name": "XSS注入",
+      "description": "注入JavaScript或HTML标签来测试跨站点脚本漏洞。"
+    },
+    {
+      "id": 78875306,
+      "name": "模糊输入",
+      "description": "发送大型或随机生成的有效载荷,以测试输入的有效性和稳定性。"
+    },
+    {
+      "id": 78875307,
+      "name": "命令行注入",
+      "description": "将shell命令插入输入以测试命令执行漏洞。"
+    },
+    {
+      "id": 78875308,
+      "name": "JSON注入",
+      "description": "插入恶意或意外的JSON结构来测试解析和验证。"
+    },
+    {
+      "id": 78875309,
+      "name": "NoSQL注入",
+      "description": "提供NoSQL特定的恶意查询或操作符来测试注入漏洞。"
+    },
+    {
+      "id": 78875310,
+      "name": "其他",
+      "description": "其他未归属的测试用例。"
+    }
+  ],
+  "projectAssociations": [],
+  "moduleSettings": [
+    {
+      "id": "9107407",
+      "name": "Day06 Spring Boot 图书增删改查",
+      "description": "studyspringboot 项目，不连接数据库，使用内存数据，统一响应体和统一异常处理。",
+      "moduleVariables": [],
+      "openApiInfo": {
+        "title": "Day06 Spring Boot 图书增删改查",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "9110391",
+      "name": "Day06 Spring Boot 图书增删改查（MyBatis-Plus）",
+      "description": "studyspringboot 项目，使用 MyBatis-Plus 访问 MySQL，包含条件查询和状态统计。",
+      "moduleVariables": [],
+      "openApiInfo": {
+        "title": "Day06 Spring Boot 图书增删改查（MyBatis-Plus）",
+        "version": "2.0.0"
+      }
+    }
+  ]
+}
