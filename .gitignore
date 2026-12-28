@@ -1,0 +1,22 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+.vite/
+*.class
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.iml
+
+# 环境变量和密钥
+.env
+.env.*
+!.env.example
+
+# 日志、临时文件、系统文件
+*.log
+~$*
+.DS_Store
+Thumbs.db
