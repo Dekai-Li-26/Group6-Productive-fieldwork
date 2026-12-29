@@ -1,8 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '../stores/user'
+import { homePathForRole } from '../constants'
 import LoginView from '../views/LoginView.vue'
 import MainLayout from '../layouts/MainLayout.vue'
+import AdminHomeView from '../views/AdminHomeView.vue'
 import BookingView from '../views/BookingView.vue'
 import StaffView from '../views/StaffView.vue'
 import LogisticsView from '../views/LogisticsView.vue'
@@ -20,8 +22,14 @@ const router = createRouter({
     {
       path: '/',
       component: MainLayout,
-      redirect: '/booking',
+      redirect: '/login',
       children: [
+        {
+          path: 'admin',
+          name: 'AdminHome',
+          component: AdminHomeView,
+          meta: { title: '管理首页', requiresAdmin: true },
+        },
         {
           path: 'booking',
           name: 'Booking',
@@ -61,7 +69,7 @@ router.beforeEach(async (to) => {
 
   if (to.meta.public) {
     if (to.name === 'Login' && user) {
-      return { name: 'Booking' }
+      return homePathForRole(user.role)
     }
     return true
   }
@@ -72,7 +80,7 @@ router.beforeEach(async (to) => {
 
   if (to.meta.requiresAdmin && user.role !== 'ADMIN') {
     ElMessage.warning('该功能仅管理员可用')
-    return { name: 'Booking' }
+    return homePathForRole(user.role)
   }
 
   return true

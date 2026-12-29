@@ -8,3 +8,7 @@ export const ROLE_LABELS = {
   USER: '普通用户',
   ADMIN: '管理员',
 }
+
+export function homePathForRole(role) {
+  return role === 'ADMIN' ? '/admin' : '/booking'
+}

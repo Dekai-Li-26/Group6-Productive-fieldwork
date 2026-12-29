@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { login } from '../api/auth'
 import { useUserStore } from '../stores/user'
+import { homePathForRole } from '../constants'
 
 const route = useRoute()
 const router = useRouter()
@@ -28,7 +29,7 @@ async function handleLogin() {
     store.setUser(user)
     const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/')
       ? route.query.redirect
-      : '/booking'
+      : homePathForRole(user.role)
     ElMessage.success('登录成功')
     await router.replace(redirect)
   } catch (error) {
@@ -55,7 +56,7 @@ async function handleLogin() {
         <template #header>
           <div class="card-heading">
             <div class="card-title">登录系统</div>
-            <div class="card-subtitle">使用场馆账号进入管理平台</div>
+            <div class="card-subtitle">管理员与普通用户使用各自账号登录</div>
           </div>
         </template>
 
@@ -95,6 +96,7 @@ async function handleLogin() {
           <div class="demo-title">演示账号</div>
           <div>管理员：admin / admin123</div>
           <div>普通用户：user / user123</div>
+          <div class="demo-hint">管理员登录后进入管理首页，普通用户登录后进入泳池预约。</div>
         </div>
       </el-card>
     </div>
@@ -237,6 +239,12 @@ async function handleLogin() {
 .demo-title {
   color: #3e615d;
   font-weight: 600;
+}
+
+.demo-hint {
+  margin-top: 4px;
+  color: #8a9d99;
+  font-size: 12px;
 }
 
 @media (max-width: 760px) {

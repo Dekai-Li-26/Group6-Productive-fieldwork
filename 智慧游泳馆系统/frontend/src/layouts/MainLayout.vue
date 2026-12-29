@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter, RouterView } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { Calendar, ChatDotRound, SwitchButton, Tools, UserFilled } from '@element-plus/icons-vue'
+import { Calendar, ChatDotRound, HomeFilled, SwitchButton, Tools, UserFilled } from '@element-plus/icons-vue'
 import { ROLE_LABELS } from '../constants'
 import { useUserStore } from '../stores/user'
 
@@ -31,7 +31,7 @@ async function handleLogout() {
         </div>
       </div>
 
-      <div class="menu-caption">场馆业务</div>
+      <div class="menu-caption">{{ isAdmin ? '管理菜单' : '用户菜单' }}</div>
       <el-menu
         :default-active="activePath"
         router
@@ -40,6 +40,10 @@ async function handleLogout() {
         text-color="#d9eeea"
         active-text-color="#ffffff"
       >
+        <el-menu-item v-if="isAdmin" index="/admin">
+          <el-icon><HomeFilled /></el-icon>
+          <span>管理首页</span>
+        </el-menu-item>
         <el-menu-item index="/booking">
           <el-icon><Calendar /></el-icon>
           <span>泳池预约</span>
@@ -60,13 +64,18 @@ async function handleLogout() {
 
       <div class="aside-footer">
         <div class="aside-footer-title">生产实习第六组</div>
-        <div>共同框架版本 V1.0</div>
+        <div>{{ isAdmin ? '管理员视图' : '普通用户视图' }}</div>
       </div>
     </el-aside>
 
     <el-container>
       <el-header class="topbar">
-        <div class="topbar-title">{{ route.meta.title || '智慧游泳馆' }}</div>
+        <div class="topbar-left">
+          <div class="topbar-title">{{ route.meta.title || '智慧游泳馆' }}</div>
+          <span class="portal-chip" :class="{ admin: isAdmin }">
+            {{ isAdmin ? '管理端' : '用户端' }}
+          </span>
+        </div>
         <div v-if="user" class="user-area">
           <div class="user-avatar">{{ (user.realName || user.username || '?').slice(0, 1) }}</div>
           <div class="user-meta">
@@ -186,6 +195,27 @@ async function handleLogout() {
   color: #18423e;
   font-size: 18px;
   font-weight: 600;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portal-chip {
+  padding: 3px 9px;
+  border: 1px solid #cfe2de;
+  border-radius: 999px;
+  color: #2c6e62;
+  font-size: 11px;
+  background: #eff8f6;
+}
+
+.portal-chip.admin {
+  border-color: #d5c9a8;
+  color: #806527;
+  background: #fbf5e5;
 }
 
 .user-area {
