@@ -29,4 +29,20 @@ public class PoolService {
         }
         return pool;
     }
+
+    /**
+     * 管理员切换泳池灯源状态。只修改 pool.light_on，不连接任何真实设备。
+     */
+    public Pool setLight(long id, Boolean lightOn) {
+        if (lightOn == null) {
+            throw new BusinessException(400, "请指定开灯或关灯");
+        }
+        Pool pool = getRequired(id);
+        int target = lightOn ? 1 : 0;
+        if (pool.getLightOn() == null || pool.getLightOn() != target) {
+            pool.setLightOn(target);
+            poolMapper.updateById(pool);
+        }
+        return pool;
+    }
 }
