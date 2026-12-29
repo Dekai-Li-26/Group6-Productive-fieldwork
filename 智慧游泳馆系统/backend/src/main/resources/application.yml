@@ -24,3 +24,19 @@ mybatis-plus:
     db-config:
       id-type: auto
   type-aliases-package: com.lidekai.smartpool.entity
+
+# AI 助手（封越珩负责的模块）
+# 模型密钥和模型名只从后端环境变量读取，不写进本文件：
+#   OPENAI_API_KEY   尚云平台密钥（必须）
+#   OPENAI_MODEL     模型标识（必须；没有时可用下面的 ai.model 配置）
+# 未配置时应用照常启动，AI 接口返回“缺少配置”的 fault 事件，不会编造回答。
+ai:
+  # 尚云模型服务地址（OpenAI 兼容的 Chat Completions，保留 /v1）
+  base-url: https://maas.opc.shangyuninfo.com/v1
+  # 模型名默认值（环境变量 OPENAI_MODEL 优先）；留空表示只从环境变量读取
+  model: ${AI_MODEL:}
+  # 交互模式：tools = function calling 工具调用（默认，不支持时自动改用 json）；
+  #           json  = 固定 JSON 意图格式，由后端解析后调用业务服务
+  mode: tools
+  # 模型请求超时（秒）
+  timeout-seconds: 120
