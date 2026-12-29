@@ -54,6 +54,20 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- AI 助手模块（封越珩）：Spring AI 2.1.1 的 ChatClient、@Tool 工具调用与流式输出。
+             只引入 ChatClient/OpenAI 模型库，不使用 starter 的自动配置：
+             模型密钥只从后端环境变量读取，没有配置时应用照常启动，AI 接口返回明确的失败提示。 -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-client-chat</artifactId>
+            <version>2.1.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-openai</artifactId>
+            <version>2.1.1</version>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
