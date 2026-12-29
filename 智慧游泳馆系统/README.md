@@ -1,17 +1,155 @@
 # 智慧游泳馆运营管理系统
 
-生产实习第六组最终项目开发目录。
+生产实习第六组最终项目。
 
-当前状态：目录已创建，待初始化前端和后端工程。
+当前已经完成全组共用的基础框架：后端基础工程、登录与角色校验、数据库表和初始化数据、5 个实体及 Mapper；前端登录页、主布局、路由守卫和四个业务模块的占位页面。预约、人员登记、后勤和 AI 属于业务模块，由对应负责人继续实现。
 
-后续在此目录内开发，建议结构：
+## 目录结构
 
 ```text
 智慧游泳馆系统/
-├─ frontend/      前端工程
-├─ backend/       后端工程
-├─ database/      数据库脚本
-└─ docs/          项目文档
+├─ backend/        Spring Boot 后端
+├─ frontend/       Vue 3 + Vite + Element Plus 前端
+├─ database/       建表和初始化脚本
+└─ README.md
 ```
 
-前期的 Git 协作练习和项目骨架已归档到仓库根目录的 `archive/`，不要与最终项目混在一起。
+## 环境与端口
+
+- JDK 17
+- Maven 3.9
+- Node.js 22+（当前环境使用 Node 24）
+- MySQL 8.4，端口 `3307`
+- 后端端口：`8088`
+- 前端端口：`5178`
+
+## 启动步骤
+
+### 1. 启动 MySQL 并初始化数据库
+
+先确保本机 MySQL 8.4 正在 `3307` 端口运行，然后执行：
+
+```powershell
+cd "C:\Users\李德凯\Desktop\生产实习大作业\生产实习第六组\智慧游泳馆系统"
+Get-Content -LiteralPath database\schema.sql -Raw -Encoding UTF8 | & "D:\MySQL-8.4.13\mysql-8.4.13-winx64\bin\mysql.exe" --default-character-set=utf8mb4 -h127.0.0.1 -P3307 -uroot -p123456
+```
+
+> 当前配置文件默认连接本机 `root / 123456`，可以用环境变量
+> `DB_USER`、`DB_PASSWORD` 覆盖。生产或共享环境的密码不要提交到仓库。
+
+数据库名：`smart_pool`。
+
+演示账号：
+
+```text
+管理员：admin / admin123
+普通用户：user / user123
+```
+
+### 2. 启动后端
+
+```powershell
+cd backend
+mvn spring-boot:run
+```
+
+或先打包再运行：
+
+```powershell
+mvn -DskipTests package
+java -jar target\smart-pool-backend-0.0.1-SNAPSHOT.jar
+```
+
+后端地址：<http://127.0.0.1:8088>
+
+### 3. 启动前端
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+浏览器打开：<http://127.0.0.1:5178>
+
+## 已完成的公共框架
+
+### 后端
+
+- 包名：`com.lidekai.smartpool`
+- 统一返回：`common/Result`、`common/PageResult`
+- 统一异常：`exception/BusinessException`、`exception/GlobalExceptionHandler`
+- 登录与角色：`AuthService`、`AuthController`
+- Session 用户信息：`common/LoginUser`、`common/SessionKeys`
+- 登录拦截和管理员校验：`security/AuthInterceptor`、`security/AdminOnly`
+- MyBatis-Plus 分页配置：`config/MybatisPlusConfig`
+- 跨域配置：`config/WebConfig`
+- 公共常量：`common/Constants`
+- 密码工具：`common/PasswordUtil`（PBKDF2，不存明文）
+- 5 个实体：`SysUser`、`Pool`、`Booking`、`Staff`、`CleaningTask`
+- 5 个 Mapper：`SysUserMapper`、`PoolMapper`、`BookingMapper`、`StaffMapper`、`CleaningTaskMapper`
+
+登录接口：
+
+```text
+POST /api/auth/login     请求体 { "username": "...", "password": "..." }
+POST /api/auth/logout
+GET  /api/auth/me
+```
+
+除 `/api/auth/login` 外，所有 `/api/**` 接口都需要登录。
+管理员接口或类加上 `@AdminOnly`，普通用户访问会返回 403。
+
+业务代码中请从 Session 获取当前用户，不要相信前端传入的 `userId`、`role`。
+
+### 前端
+
+- 登录页：`src/views/LoginView.vue`
+- 主布局：`src/layouts/MainLayout.vue`
+- 路由守卫：`src/router/index.js`
+- 用户状态：`src/stores/user.js`
+- Axios 封装：`src/api/http.js`、`src/api/auth.js`
+- 业务占位页：
+  - `BookingView.vue`（李德凯）
+  - `StaffView.vue`（WeihePing-09）
+  - `LogisticsView.vue`（XuesongZhang11）
+  - `AssistantView.vue`（封越珩）
+- 路由：
+  - `/login` 登录
+  - `/booking` 泳池预约
+  - `/staff` 教练/救生员（管理员）
+  - `/logistics` 后勤管理（管理员）
+  - `/assistant` AI 助手
+
+普通用户不能进入 `/staff`、`/logistics`，路由守卫会自动跳回预约页；后端也必须加 `@AdminOnly`，不能只靠前端隐藏菜单。
+
+## 数据库表
+
+- `sys_user`：登录账号、密码哈希、姓名、角色
+- `pool`：5 个泳池、容量、灯源状态
+- `booking`：预约记录
+- `staff`：教练/救生员登记
+- `cleaning_task`：保洁任务
+
+固定时段：`MORNING`、`AFTERNOON`、`EVENING`。
+预约状态：`BOOKED`、`CANCELLED`。
+人员类型：`COACH`、`LIFEGUARD`。
+保洁状态：`PENDING`、`DONE`。
+
+## 各模块下一步
+
+| 负责人 | 模块 | 下一步 |
+|---|---|---|
+| 李德凯 | 泳池预约 | 实现泳池列表、余量、预约、我的预约、取消；前端替换 `BookingView` 占位页 |
+| 封越珩 | AI 助手 | 复用对话页面，接入普通聊天、余量/预约等工具；替换 `AssistantView` |
+| WeihePing-09 | 教练/救生员 | 实现 Staff CRUD、证书到期判断、在岗查询；替换 `StaffView` |
+| XuesongZhang11 | 后勤 | 实现保洁任务 CRUD、灯源切换；替换 `LogisticsView` |
+
+公共实体和 Mapper 已提供，业务 Service、Controller 和前端逻辑由各负责人继续补充。业务写操作必须用 `@AdminOnly` 保护管理员接口，并继续使用 `Result`、`BusinessException` 和统一异常处理。
+
+## 开发注意
+
+- 代码继续放在仓库 `智慧游泳馆系统/` 目录中，不要混入 `archive/`。
+- 不要提交真实 API 密钥、数据库生产密码、`.env`、`.idea/`、`node_modules/`、`target/`、`dist/`。
+- 新功能从最新 `main` 创建分支，通过 Pull Request 合并。
+- AI 模块的 `OPENAI_API_KEY` 只能从后端环境变量读取，不得写入源码或前端。
