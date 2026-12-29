@@ -39,9 +39,13 @@ import java.util.concurrent.atomic.AtomicReference;
  *
  * 一次提问的流程：
  * 1. 从 Session 取得当前登录用户（{@link LoginUser}），把系统提示词 + 最近三轮历史 + 本轮问题发给模型；
- * 2. 默认使用 function calling（把 {@link AiTools} 的 @Tool 方法注册给模型）；
- *    模型要求调用工具时由 Spring AI 的 ToolCallingAdvisor 执行工具并继续，工具内部只调用现有业务 Service；
- *    如果模型服务不支持 tools（返回 400 等），自动改用“JSON 意图模式”：模型只输出一行 JSON 意图，后端解析后调用同一个工具；
+ * 2. 交互模式（ai.mode）：
+ *    - 默认 auto：普通聊天走“不带 tools 的流式通道”（{@link #runJsonIntentMode} 的智能流式），
+ *      模型逐字输出，满足任务书“普通聊天：流式输出”；
+ *    - 命中业务关键词的问题走 function calling（{@link #runToolsMode}），把 {@link AiTools} 的 @Tool 方法注册给模型，
+ *      由 Spring AI 的 ToolCallingAdvisor 执行工具并继续。
+ *      注意：Spring AI 2.1.1 启用 tools 时会先聚合响应再输出，所以 tools 模式下页面是整段出现（不是逐字）；
+ *    - 模型不支持 tools（返回 400）时会改用不带 tools 的流式 + JSON 意图通道：模型只输出一行 JSON 意图，后端解析后调用同一个工具；
  * 3. 回答片段以 SSE delta 事件发给页面；工具调用记录以 tool 事件、待确认操作以 confirm 事件发给页面；
  * 4. 写操作（预约/取消）只生成本 Session 的待确认操作，用户在前端点确认后由 {@link #confirm} 重新校验并调用业务 Service；
  * 5. 只有完整生成的回答才写入历史（最近三轮）；失败、停止生成不写入历史。
@@ -94,11 +98,18 @@ public class AiChatService {
         List<AiDtos.HistoryMessage> history = new ArrayList<>(AiSessionStore.history(session));
         List<Message> messages = buildMessages(user, history, question, false);
 
-        if ("json".equals(mode)) {
+        boolean toolsRequested = "tools".equals(mode);
+        boolean jsonRequested = "json".equals(mode);
+        boolean plainStream = jsonRequested || (!toolsRequested && !looksLikeBusiness(question));
+        if (plainStream) {
+            // 普通聊天 / JSON 意图模式：走不带 tools 的真流式通道，模型逐字返回；
+            // 如果问题实际是业务请求，模型按提示词输出一行 JSON 意图，后端解析后调用同一个工具，再流式生成最终回答。
             runJsonIntentMode(session, user, question, out, turn, messages);
             return;
         }
-        // 默认 tools 模式；模型服务明确拒绝 tools 参数时改用 JSON 意图模式再试一次
+        // tools 模式（显式配置 tools，或 auto 模式下问题命中业务关键词）：
+        // Spring AI 2.1.1 在启用 tools 时会聚合响应后再输出文字，所以只用于业务请求；
+        // 模型服务明确拒绝 tools 参数（400）时改用 JSON 意图模式再试一次。
         try {
             runToolsMode(session, user, question, out, turn, messages);
         } catch (ToolsNotSupportedException e) {
@@ -107,6 +118,33 @@ public class AiChatService {
             List<Message> jsonMessages = buildMessages(user, history, question, true);
             runJsonIntentMode(session, user, question, out, fallbackTurn, jsonMessages);
         }
+    }
+
+    /**
+     * 判断问题是否“像业务请求”（查询余量、我的预约、预约、取消、在岗人员、保洁任务等）。
+     * 命中则走 tools 模式（可靠但 Spring AI 不逐字输出）；否则走不带 tools 的流式通道（逐字输出）。
+     * 这是一个粗判断：漏判时普通流式通道仍会把模型的 JSON 意图交给后端处理，不会丢业务能力。
+     */
+    static boolean looksLikeBusiness(String question) {
+        if (question == null || question.isBlank()) {
+            return false;
+        }
+        String q = question.strip();
+        String[] keywords = {
+                "余量", "名额", "剩余", "还剩", "还有位置", "还有空位", "有没有位置", "有空位", "位置",
+                "可预约", "能预约", "能约", "可以预约", "能约到", "能订",
+                "预约", "预订", "取消",
+                "我的预约", "我预约", "我约了",
+                "在岗", "救生员", "安全员", "教练",
+                "保洁",
+                "泳池", "号池", "池子"
+        };
+        for (String k : keywords) {
+            if (q.contains(k)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** 清空本次会话的上下文（历史问答）和尚未确认的待确认操作。 */
@@ -176,10 +214,11 @@ public class AiChatService {
     }
 
     /**
-     * JSON 意图模式（模型不支持 function calling 时）：
-     * 模型输出一行 JSON（{"action":"...","params":{...}}）或不输出 JSON 的普通回答。
-     * 先缓冲完整回答再判断：普通回答直接作为 delta 发出；JSON 意图则由后端调用同一个工具，
-     * 把工具结果再交给模型生成最终回答（第二次流式输出）。
+     * 不带 tools 的流式通道（普通聊天 / JSON 意图模式），真正做到逐字输出：
+     * - 模型普通回答：从第一个片段起就以 delta 事件逐字发给页面；
+     * - 模型输出一行 JSON 意图（{"action":"...","params":{...}}）：首个非空白字符是 `{` 时先缓冲、不显示，
+     *   流结束后由后端解析并调用同一个工具，再把工具结果交给模型生成最终回答（第二次也走不带 tools 的流式通道，逐字输出）。
+     * 这样普通聊天不受 Spring AI 启用 tools 后聚合响应的限制，业务请求仍能得到真实业务数据。
      */
     private void runJsonIntentMode(HttpSession session, LoginUser user, String question, OutputStream out,
                                    AiTurnContext turn, List<Message> messages) {
@@ -189,27 +228,38 @@ public class AiChatService {
         withSystem.add(new SystemMessage(systemPrompt));
         withSystem.addAll(messages.subList(1, messages.size()));
 
-        StringBuilder first = new StringBuilder();
-        String firstResult = streamToSse(out, () -> client.prompt()
+        AtomicBoolean buffered = new AtomicBoolean(false);
+        String firstResult = streamSmart(out, () -> client.prompt()
                 .messages(withSystem)
                 .stream()
-                .content(), false, false, first);
+                .content(), buffered);
         if (firstResult == null) {
-            return; // 出错或客户端断开：streamToSse 已给出原因
+            return; // 出错或客户端断开：已给出原因
         }
 
         String firstText = firstResult.strip();
+        if (!buffered.get()) {
+            // 已经逐字发给页面
+            if (firstText.isBlank()) {
+                safeFault(out, "模型没有返回内容", true);
+                return;
+            }
+            AiSessionStore.addRound(session, question, firstText);
+            emitToolAndConfirm(session, user, out, turn);
+            safeDone(out);
+            return;
+        }
+
         String json = extractIntentJson(firstText);
         if (json == null) {
-            // 普通聊天：把缓冲的回答发给页面
-            if (!firstText.isEmpty()) {
+            // 以 { 开头但不是合法意图（或只有空白）：作为普通文本一次性发给页面
+            if (!firstResult.isBlank()) {
                 try {
-                    sse.delta(out, firstText);
+                    sse.delta(out, firstResult);
                 } catch (IOException e) {
                     return; // 客户端已断开：不写入历史
                 }
-            }
-            if (firstText.isBlank()) {
+            } else {
                 safeFault(out, "模型没有返回内容", true);
                 return;
             }
@@ -224,11 +274,12 @@ public class AiChatService {
         if (toolResult == null) {
             // 无法解析的 JSON：按普通回答显示
             try {
-                sse.delta(out, firstText);
+                sse.delta(out, firstResult);
             } catch (IOException e) {
                 return;
             }
             AiSessionStore.addRound(session, question, firstText);
+            emitToolAndConfirm(session, user, out, turn);
             safeDone(out);
             return;
         }
@@ -238,20 +289,126 @@ public class AiChatService {
         } catch (Exception e) {
             resultJson = String.valueOf(toolResult);
         }
-        // 第二次调用：把工具结果交给模型生成最终回答
+        // 第二次调用：把工具结果交给模型生成最终回答（同样不带 tools，逐字流式输出）
         List<Message> followUp = new ArrayList<>(withSystem);
         followUp.add(new AssistantMessage(json));
         followUp.add(new UserMessage("工具返回结果：" + resultJson
                 + "\n请用简洁中文向用户说明结果，不要输出 JSON；如果是待确认操作，请提示用户点击页面上的确认卡片。"));
-        String answer = streamToSse(out, () -> client.prompt()
+        AtomicBoolean secondBuffered = new AtomicBoolean(false);
+        String answer = streamSmart(out, () -> client.prompt()
                 .messages(followUp)
                 .stream()
-                .content(), true, false, null);
-        if (answer != null) {
-            AiSessionStore.addRound(session, question, answer);
-            emitToolAndConfirm(session, user, out, turn);
-            safeDone(out);
+                .content(), secondBuffered);
+        if (answer == null) {
+            return;
         }
+        if (secondBuffered.get()) {
+            // 第二次回答又以 { 开头（少见）：作为普通文本发给页面
+            if (!answer.isBlank()) {
+                try {
+                    sse.delta(out, answer);
+                } catch (IOException e) {
+                    return;
+                }
+            }
+        }
+        String answerText = answer.strip();
+        if (answerText.isBlank()) {
+            safeFault(out, "模型没有返回内容", true);
+            return;
+        }
+        AiSessionStore.addRound(session, question, answerText);
+        emitToolAndConfirm(session, user, out, turn);
+        safeDone(out);
+    }
+
+    /**
+     * 不启用 tools 的流式写出，边收边判断是否为 JSON 意图：
+     * - 开头是 `{`（忽略前导空白）：先缓冲，不发送 delta，流结束后由调用方判断是否为意图 JSON；
+     * - 开头是其它字符：立即把已收到的内容作为 delta 发出，之后的每个片段直接发 delta（逐字）；
+     * - 客户端断开：取消订阅并返回 null（不写历史）。
+     *
+     * @param bufferedOut 输出参数：true 表示文本被缓冲、尚未发给页面；false 表示已经逐字发出
+     * @return 完整回答文本；出错或客户端断开时返回 null（fault 已写出）
+     */
+    private String streamSmart(OutputStream out, java.util.function.Supplier<Flux<String>> fluxSupplier,
+                               AtomicBoolean bufferedOut) {
+        StringBuilder full = new StringBuilder();
+        StringBuilder pending = new StringBuilder();
+        CountDownLatch done = new CountDownLatch(1);
+        AtomicBoolean cancelled = new AtomicBoolean(false);
+        AtomicBoolean errored = new AtomicBoolean(false);
+        AtomicBoolean streaming = new AtomicBoolean(false);
+        AtomicReference<Disposable> ref = new AtomicReference<>();
+        AtomicReference<Throwable> errorRef = new AtomicReference<>();
+        Flux<String> flux;
+        try {
+            flux = fluxSupplier.get();
+        } catch (RuntimeException e) {
+            safeFault(out, errorMessage(e), true);
+            return null;
+        }
+        Disposable disposable = flux.subscribe(
+                piece -> {
+                    if (cancelled.get() || piece == null || piece.isEmpty()) {
+                        return;
+                    }
+                    full.append(piece);
+                    try {
+                        if (streaming.get()) {
+                            sse.delta(out, piece);
+                            return;
+                        }
+                        pending.append(piece);
+                        String s = pending.toString().stripLeading();
+                        if (s.isEmpty()) {
+                            return; // 只有空白，继续判断
+                        }
+                        if (s.startsWith("{")) {
+                            return; // 可能是 JSON 意图，先缓冲不显示
+                        }
+                        // 普通文本：立即发送已收到内容，进入逐字流式
+                        streaming.set(true);
+                        sse.delta(out, pending.toString());
+                        pending.setLength(0);
+                    } catch (IOException e) {
+                        cancelled.set(true);
+                        Disposable d = ref.get();
+                        if (d != null) {
+                            d.dispose();
+                        }
+                        done.countDown();
+                    }
+                },
+                error -> {
+                    errorRef.set(error);
+                    errored.set(true);
+                    done.countDown();
+                },
+                done::countDown);
+        ref.set(disposable);
+        try {
+            boolean finished = done.await(5, TimeUnit.MINUTES);
+            if (!finished) {
+                disposable.dispose();
+                safeFault(out, "模型响应超时，请稍后重试", true);
+                return null;
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            disposable.dispose();
+            return null;
+        }
+        if (cancelled.get()) {
+            return null; // 停止生成：不写历史
+        }
+        if (errored.get()) {
+            Throwable error = errorRef.get();
+            safeFault(out, error == null ? "调用模型服务失败" : errorMessage(error), true);
+            return null;
+        }
+        bufferedOut.set(!streaming.get());
+        return full.toString();
     }
 
     /**

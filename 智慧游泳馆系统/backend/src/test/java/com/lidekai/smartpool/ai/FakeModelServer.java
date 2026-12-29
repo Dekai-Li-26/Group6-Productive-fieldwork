@@ -33,6 +33,8 @@ public class FakeModelServer implements AutoCloseable {
     private final boolean rejectTools;
     /** 为 true 时第一个请求直接返回 500（模拟模型服务错误）。 */
     private boolean failNextWith500;
+    /** 流式文本片段之间的延迟（毫秒），用于手动验证“逐字流式”的到达时间；默认 0。 */
+    private long slowDelayMs;
 
     public FakeModelServer() throws IOException {
         this(false);
@@ -74,6 +76,10 @@ public class FakeModelServer implements AutoCloseable {
 
     public void failNextWith500() {
         this.failNextWith500 = true;
+    }
+
+    public void setSlowDelayMs(long slowDelayMs) {
+        this.slowDelayMs = slowDelayMs;
     }
 
     private void handle(HttpExchange exchange) throws IOException {
@@ -137,7 +143,7 @@ public class FakeModelServer implements AutoCloseable {
     }
 
     private static String classify(String question) {
-        if (question.contains("JSON意图余量")) {
+        if (question.contains("JSON意图余量") || question.contains("意图演示")) {
             return "intentAvailability";
         }
         if (question.contains("余量") || question.contains("还有位置") || question.contains("还剩") || question.contains("有没有位置")) {
@@ -229,7 +235,7 @@ public class FakeModelServer implements AutoCloseable {
         }
     }
 
-    private static void writeText(HttpExchange exchange, boolean stream, String model, String text) throws IOException {
+    private void writeText(HttpExchange exchange, boolean stream, String model, String text) throws IOException {
         if (!stream) {
             ObjectNode root = JSON.createObjectNode();
             root.put("id", "chatcmpl-fake");
@@ -258,6 +264,13 @@ public class FakeModelServer implements AutoCloseable {
                 ObjectNode delta = JSON.createObjectNode();
                 delta.put("content", piece);
                 send(out, chunk(model, delta.toString(), null, null));
+                if (slowDelayMs > 0) {
+                    try {
+                        Thread.sleep(slowDelayMs);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
             }
             send(out, chunk(model, "{}", null, "stop"));
             send(out, "[DONE]");

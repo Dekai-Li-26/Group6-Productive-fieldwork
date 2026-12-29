@@ -146,6 +146,8 @@ SSE 事件：`delta`（文字片段）、`tool`（工具调用）、`confirm`（
 AI 助手可正常聊天，并通过工具查询余量、我的预约、在岗人员、待处理保洁任务；预约、取消必须先出现确认卡片，
 用户点击确认后后端重新校验权限、容量、重复预约再调用 `BookingService` 执行。模型密钥只从后端环境变量
 `OPENAI_API_KEY`、`OPENAI_MODEL` 读取，未配置时应用照常启动，AI 接口返回缺少配置的提示。
+普通聊天走不带 tools 的流式通道逐字输出（`ai.mode=auto` 默认；业务问题走 tools 模式），`AiStreamConfig` 已开启
+`spring.http.response.flush.enabled=true` 保证每次 `flush()` 立即推送 delta。
 详细说明、系统提示词、测试用例和验证记录见 [AI 助手模块说明](docs/ai-module.md)。
 
 ### 前端

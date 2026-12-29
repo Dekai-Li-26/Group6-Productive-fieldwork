@@ -39,8 +39,11 @@ ai:
   base-url: https://maas.opc.shangyuninfo.com/v1
   # 模型名默认值（环境变量 OPENAI_MODEL 优先）；留空表示只从环境变量读取
   model: ${AI_MODEL:}
-  # 交互模式：tools = function calling 工具调用（默认，不支持时自动改用 json）；
-  #           json  = 固定 JSON 意图格式，由后端解析后调用业务服务
-  mode: tools
+  # 交互模式：
+  #   auto  = 默认：普通聊天走不带 tools 的流式通道（逐字输出）；命中业务关键词的请求走 tools 模式，
+  #           模型不支持 tools（400）时自动改用 JSON 意图流式通道
+  #   tools = 所有请求都用 function calling 工具调用（Spring AI 会先聚合再输出，非逐字）
+  #   json  = 所有请求都走不带 tools 的 JSON 意图流式通道
+  mode: auto
   # 模型请求超时（秒）
   timeout-seconds: 120
