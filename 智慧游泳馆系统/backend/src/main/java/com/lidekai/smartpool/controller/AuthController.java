@@ -3,6 +3,7 @@ package com.lidekai.smartpool.controller;
 import com.lidekai.smartpool.common.LoginUser;
 import com.lidekai.smartpool.common.Result;
 import com.lidekai.smartpool.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,8 +25,8 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public Result<LoginUser> login(@RequestBody LoginRequest request, HttpSession session) {
-        return Result.ok(authService.login(request.username(), request.password(), session));
+    public Result<LoginUser> login(@RequestBody LoginRequest body, HttpServletRequest request) {
+        return Result.ok(authService.login(body.username(), body.password(), request));
     }
 
     @GetMapping("/me")

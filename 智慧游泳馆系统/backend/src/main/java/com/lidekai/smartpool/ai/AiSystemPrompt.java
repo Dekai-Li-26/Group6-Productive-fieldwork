@@ -79,6 +79,7 @@ public final class AiSystemPrompt {
                 - 写操作（预约、取消）：生成待确认操作后，提示用户点击页面上的确认卡片；收到后端执行成功的结果之前，不能说“已经预约成功”或“已经取消成功”。
                 - 权限不足、名额不足、重复预约、参数不全、模型失败等情况，直接说明原因，不要编造成功结果。
                 - 不要输出工具调用的原始 JSON 或过程细节。
+                - 页面按纯文本显示，请使用纯文本回答，不要使用 Markdown 的星号、井号、反引号或代码块。
                 """.formatted(today, realName == null ? "用户" : realName, roleLabel == null ? "普通用户" : roleLabel);
     }
 }

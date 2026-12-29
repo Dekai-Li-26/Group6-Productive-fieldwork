@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Delete, Promotion, RefreshRight, VideoPause } from '@element-plus/icons-vue'
 import { useUserStore } from '../stores/user'
+import { SLOT_OPTIONS } from '../constants'
 import { clearChat, confirmAction, getChatHistory, streamChat } from '../api/chat'
 
 const store = useUserStore()
@@ -48,6 +49,10 @@ function toolLabel(name) {
       list_pending_cleaning_tasks: '查询保洁任务',
     }[name] || name
   )
+}
+
+function slotLabel(slot) {
+  return SLOT_OPTIONS.find((item) => item.value === slot)?.label || slot
 }
 
 function toolSummary(tool) {
@@ -194,9 +199,10 @@ async function confirm(card) {
   try {
     const result = await confirmAction(card.confirmId)
     card.state = 'done'
+    const slot = slotLabel(result.slot)
     card.resultMessage = card.type === 'CANCEL_BOOKING'
-      ? `已取消：${result.poolName} ${result.bookingDate} ${result.slot}`
-      : `预约成功：${result.poolName} ${result.bookingDate} ${result.slot}`
+      ? `已取消：${result.poolName} ${result.bookingDate} ${slot}`
+      : `预约成功：${result.poolName} ${result.bookingDate} ${slot}`
     ElMessage.success(card.resultMessage)
   } catch (e) {
     card.state = 'failed'
@@ -210,6 +216,14 @@ function cancelCard(card) {
     card.state = 'cancelled'
     card.resultMessage = '已忽略，本次操作未执行'
   }
+}
+
+function confirmTag(card) {
+  if (card.state === 'pending') return '待确认'
+  if (card.state === 'running') return '执行中'
+  if (card.state === 'done') return '已执行'
+  if (card.state === 'cancelled') return '已忽略'
+  return '执行失败'
 }
 
 function useSuggestion(text) {
@@ -313,7 +327,7 @@ onBeforeUnmount(() => {
                   :class="c.state"
                 >
                   <div class="confirm-head">
-                    <span class="confirm-tag">待确认</span>
+                    <span class="confirm-tag">{{ confirmTag(c) }}</span>
                     <span class="confirm-title">{{ c.title }}</span>
                   </div>
                   <div class="confirm-summary">{{ c.summary }}</div>

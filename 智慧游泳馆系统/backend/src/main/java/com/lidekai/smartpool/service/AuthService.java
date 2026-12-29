@@ -7,6 +7,7 @@ import com.lidekai.smartpool.common.SessionKeys;
 import com.lidekai.smartpool.entity.SysUser;
 import com.lidekai.smartpool.exception.BusinessException;
 import com.lidekai.smartpool.mapper.SysUserMapper;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +24,7 @@ public class AuthService {
         this.userMapper = userMapper;
     }
 
-    public LoginUser login(String username, String password, HttpSession session) {
+    public LoginUser login(String username, String password, HttpServletRequest request) {
         if (username == null || username.isBlank() || password == null || password.isEmpty()) {
             throw new BusinessException(400, "用户名和密码不能为空");
         }
@@ -34,12 +35,20 @@ public class AuthService {
         }
         LoginUser loginUser = new LoginUser(user.getId(), user.getUsername(),
                 user.getRealName(), user.getRole());
+        // 登录成功后更换会话，清除上一位用户留下的会话内容（例如 AI 历史与待确认操作），
+        // 同时避免登录前后复用同一个 Session ID。
+        HttpSession oldSession = request.getSession(false);
+        if (oldSession != null) {
+            oldSession.invalidate();
+        }
+        HttpSession session = request.getSession(true);
         session.setAttribute(SessionKeys.LOGIN_USER, loginUser);
         return loginUser;
     }
 
     public void logout(HttpSession session) {
-        session.removeAttribute(SessionKeys.LOGIN_USER);
+        // 销毁整个会话，避免切换账号后读到上一位用户的 AI 历史和待确认操作。
+        session.invalidate();
     }
 
     public LoginUser current(HttpSession session) {
