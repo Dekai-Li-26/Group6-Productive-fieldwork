@@ -2,7 +2,7 @@
 
 生产实习第六组最终项目。
 
-当前已经完成全组共用的基础框架：后端基础工程、登录与角色校验、数据库表和初始化数据、5 个实体及 Mapper；前端登录页、主布局、路由守卫、管理员端与用户端角色视图，以及组长负责的泳池预约模块。管理员登录后进入管理首页，普通用户登录后进入泳池预约页。教练/救生员、后勤和 AI 助手模块由对应负责人继续实现。
+当前已经完成全组共用的基础框架：后端基础工程、登录与角色校验、数据库表和初始化数据、5 个实体及 Mapper；前端登录页、主布局、路由守卫、管理员端与用户端角色视图，以及组长负责的泳池预约模块、平卫贺负责的教练/救生员登记模块。管理员登录后进入管理首页，普通用户登录后进入泳池预约页。后勤和 AI 助手模块由对应负责人继续实现。
 
 ## 目录结构
 
@@ -116,6 +116,18 @@ PUT  /api/bookings/{id}/cancel
 
 预约规则：一次预约占 1 个名额；同一用户在同一个泳池、同一天、同一时段只能有一条有效预约；不能预约过去日期或已经开始的本时段；名额已满时拒绝。预约写入在后端事务中完成，并锁定泳池行进行容量校验；取消后名额立即释放。普通用户只能查看和取消自己的预约，管理员可以查看全部预约。
 
+教练/救生员接口（列表与增删改仅管理员；在岗查询供 AI 复用，只返回简要信息）：
+
+```text
+GET    /api/staff?keyword=&staffType=&onDuty=&poolId=&page=&size=
+GET    /api/staff/on-duty?poolId=
+POST   /api/staff
+PUT    /api/staff/{id}
+DELETE /api/staff/{id}
+```
+
+证书状态分为有效、30 天内到期、已过期和无证书。详细说明见 [教练/救生员模块说明](docs/staff-module.md)，演示数据见 `database/staff-data.sql`。
+
 ### 前端
 
 - 登录页：`src/views/LoginView.vue`
@@ -126,10 +138,10 @@ PUT  /api/bookings/{id}/cancel
 - 已实现页面：
   - `AdminHomeView.vue` 管理首页
   - `BookingView.vue` 泳池预约、余量查询、我的预约和管理员全部预约
+  - `StaffView.vue` 教练/救生员登记、筛选、分页、证书状态和增删改
   - `LoginView.vue` 登录
 - 业务占位页：
-  - `StaffView.vue`（WeihePing-09）
-  - `LogisticsView.vue`（XuesongZhang11）
+  - `LogisticsView.vue`（张雪松）
   - `AssistantView.vue`（封越珩）
 - 路由：
   - `/login` 登录
@@ -160,8 +172,8 @@ PUT  /api/bookings/{id}/cancel
 |---|---|---|
 | 李德凯 | 泳池预约 | 已完成：泳池列表、余量、预约、我的预约、取消、管理员全部预约 |
 | 封越珩 | AI 助手 | 复用对话页面，接入普通聊天、余量/预约等工具；替换 `AssistantView` |
-| WeihePing-09 | 教练/救生员 | 实现 Staff CRUD、证书到期判断、在岗查询；替换 `StaffView` |
-| XuesongZhang11 | 后勤 | 实现保洁任务 CRUD、灯源切换；替换 `LogisticsView` |
+| 平卫贺 | 教练/救生员 | 已完成：Staff CRUD、证书到期判断、在岗查询、筛选分页；已合并 PR #4 |
+| 张雪松 | 后勤 | 实现保洁任务 CRUD、灯源切换；替换 `LogisticsView` |
 
 公共实体和 Mapper 已提供，剩余业务模块的 Service、Controller 和前端逻辑由各负责人继续补充。业务写操作必须用 `@AdminOnly` 保护管理员接口，并继续使用 `Result`、`BusinessException` 和统一异常处理。
 
