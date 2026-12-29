@@ -2,7 +2,7 @@
 
 生产实习第六组最终项目。
 
-当前已经完成全组共用的基础框架：后端基础工程、登录与角色校验、数据库表和初始化数据、5 个实体及 Mapper；前端登录页、主布局、路由守卫和四个业务模块的占位页面。管理员登录后进入管理首页，普通用户登录后进入泳池预约页。预约、人员登记、后勤和 AI 属于业务模块，由对应负责人继续实现。
+当前已经完成全组共用的基础框架：后端基础工程、登录与角色校验、数据库表和初始化数据、5 个实体及 Mapper；前端登录页、主布局、路由守卫、管理员端与用户端角色视图，以及组长负责的泳池预约模块。管理员登录后进入管理首页，普通用户登录后进入泳池预约页。教练/救生员、后勤和 AI 助手模块由对应负责人继续实现。
 
 ## 目录结构
 
@@ -102,6 +102,20 @@ GET  /api/auth/me
 
 业务代码中请从 Session 获取当前用户，不要相信前端传入的 `userId`、`role`。
 
+泳池和预约接口：
+
+```text
+GET  /api/pools
+GET  /api/pools/availability?date=yyyy-MM-dd&slot=AFTERNOON
+GET  /api/pools/{id}/availability?date=yyyy-MM-dd&slot=AFTERNOON
+GET  /api/bookings/my
+GET  /api/bookings                      管理员查看全部预约
+POST /api/bookings                      请求体 { poolId, date, slot }
+PUT  /api/bookings/{id}/cancel
+```
+
+预约规则：一次预约占 1 个名额；同一用户在同一个泳池、同一天、同一时段只能有一条有效预约；不能预约过去日期或已经开始的本时段；名额已满时拒绝。预约写入在后端事务中完成，并锁定泳池行进行容量校验；取消后名额立即释放。普通用户只能查看和取消自己的预约，管理员可以查看全部预约。
+
 ### 前端
 
 - 登录页：`src/views/LoginView.vue`
@@ -109,8 +123,11 @@ GET  /api/auth/me
 - 路由守卫：`src/router/index.js`
 - 用户状态：`src/stores/user.js`
 - Axios 封装：`src/api/http.js`、`src/api/auth.js`
+- 已实现页面：
+  - `AdminHomeView.vue` 管理首页
+  - `BookingView.vue` 泳池预约、余量查询、我的预约和管理员全部预约
+  - `LoginView.vue` 登录
 - 业务占位页：
-  - `BookingView.vue`（李德凯）
   - `StaffView.vue`（WeihePing-09）
   - `LogisticsView.vue`（XuesongZhang11）
   - `AssistantView.vue`（封越珩）
@@ -141,12 +158,12 @@ GET  /api/auth/me
 
 | 负责人 | 模块 | 下一步 |
 |---|---|---|
-| 李德凯 | 泳池预约 | 实现泳池列表、余量、预约、我的预约、取消；前端替换 `BookingView` 占位页 |
+| 李德凯 | 泳池预约 | 已完成：泳池列表、余量、预约、我的预约、取消、管理员全部预约 |
 | 封越珩 | AI 助手 | 复用对话页面，接入普通聊天、余量/预约等工具；替换 `AssistantView` |
 | WeihePing-09 | 教练/救生员 | 实现 Staff CRUD、证书到期判断、在岗查询；替换 `StaffView` |
 | XuesongZhang11 | 后勤 | 实现保洁任务 CRUD、灯源切换；替换 `LogisticsView` |
 
-公共实体和 Mapper 已提供，业务 Service、Controller 和前端逻辑由各负责人继续补充。业务写操作必须用 `@AdminOnly` 保护管理员接口，并继续使用 `Result`、`BusinessException` 和统一异常处理。
+公共实体和 Mapper 已提供，剩余业务模块的 Service、Controller 和前端逻辑由各负责人继续补充。业务写操作必须用 `@AdminOnly` 保护管理员接口，并继续使用 `Result`、`BusinessException` 和统一异常处理。
 
 ## 开发注意
 
