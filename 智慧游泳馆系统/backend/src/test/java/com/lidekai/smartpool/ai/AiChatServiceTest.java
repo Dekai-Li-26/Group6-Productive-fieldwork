@@ -451,4 +451,119 @@ class AiChatServiceTest {
             assertFalse(reject.requests().get(reject.requests().size() - 1).has("tools"));
         }
     }
+
+    // ---------------------------------------------------------------- auto 模式：普通聊天逐字流式
+
+    private AiChatService autoService() {
+        AiTools tools = new AiTools(bookingService, staffService, poolService, cleaningTaskMapper);
+        return new AiChatService(
+                AiModelHolder.configured(ChatClient.builder(testModel(fake)).build(), "fake-model"),
+                tools, bookingService, new SseWriter(), "auto");
+    }
+
+    @Test
+    void autoModePlainChatStreamsDeltasWithoutTools() throws Exception {
+        AiChatService auto = autoService();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        auto.chat(session, user, "游泳前要注意什么？", out);
+        List<Event> events = parse(out.toString(StandardCharsets.UTF_8));
+
+        assertEquals("你好，我是智慧游泳馆的 AI 助手。", deltaText(events));
+        assertEquals(1, events(events, "done").size());
+        // 普通聊天走不带 tools 的流式通道，避免 Spring AI 聚合响应
+        assertFalse(fake.requests().get(0).has("tools"));
+        assertEquals(List.of("system", "user"), fake.lastRequestRoles());
+        // 逐字：假模型把回答分两段返回，页面收到 2 个 delta 片段
+        assertTrue(events(events, "delta").size() >= 2, "普通聊天应按片段逐段输出 delta");
+        // 历史仍保存完整一问一答
+        assertEquals(2, auto.history(session).size());
+        assertEquals("游泳前要注意什么？", auto.history(session).get(0).content());
+    }
+
+    @Test
+    void autoModeBusinessQuestionUsesTools() throws Exception {
+        String date = LocalDate.now().plusDays(1).toString();
+        when(bookingService.availability(2L, date, "AFTERNOON"))
+                .thenReturn(new PoolAvailability(2L, 2, "训练池", 20, 0, date, "AFTERNOON", 3, 17, true));
+        AiChatService auto = autoService();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        auto.chat(session, user, "明天下午 2 号池还有位置吗？", out);
+        List<Event> events = parse(out.toString(StandardCharsets.UTF_8));
+
+        // 命中业务关键词 → tools 模式（请求带 tools），调用 check_availability
+        assertTrue(fake.requests().get(0).has("tools"));
+        assertEquals(1, events(events, "tool").size());
+        assertTrue(deltaText(events).startsWith("根据工具结果整理完毕"));
+        assertEquals(1, events(events, "done").size());
+    }
+
+    @Test
+    void autoModeMissedBusinessFallsBackToIntentJson() throws Exception {
+        // 问题未命中关键词（走普通流式通道），但模型按提示词输出 JSON 意图 → 后端解析并调用工具
+        String date = LocalDate.now().plusDays(1).toString();
+        when(bookingService.availability(2L, date, "AFTERNOON"))
+                .thenReturn(new PoolAvailability(2L, 2, "训练池", 20, 0, date, "AFTERNOON", 3, 17, true));
+        AiChatService auto = autoService();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        auto.chat(session, user, "意图演示", out);
+        List<Event> events = parse(out.toString(StandardCharsets.UTF_8));
+
+        assertFalse(fake.requests().get(0).has("tools"));
+        assertEquals(1, events(events, "tool").size());
+        JsonNode tool = JSON.readTree(events(events, "tool").get(0).data());
+        assertEquals("check_availability", tool.path("name").asText());
+        assertEquals("根据工具结果整理完毕。", deltaText(events));
+        assertEquals(1, events(events, "done").size());
+        // JSON 意图本身没有作为文字显示给用户
+        assertFalse(deltaText(events).contains("\"action\""));
+    }
+
+    @Test
+    void looksLikeBusinessRouting() {
+        assertTrue(AiChatService.looksLikeBusiness("明天下午 2 号池还有位置吗？"));
+        assertTrue(AiChatService.looksLikeBusiness("帮我预约明天下午 2 号池。"));
+        assertTrue(AiChatService.looksLikeBusiness("我预约了哪些？"));
+        assertTrue(AiChatService.looksLikeBusiness("取消我明天的预约。"));
+        assertTrue(AiChatService.looksLikeBusiness("今天有哪些救生员在岗？"));
+        assertTrue(AiChatService.looksLikeBusiness("3 号池有哪些待处理的保洁任务？"));
+        assertFalse(AiChatService.looksLikeBusiness("你好"));
+        assertFalse(AiChatService.looksLikeBusiness("游泳前要注意什么？"));
+        assertFalse(AiChatService.looksLikeBusiness("用一句话解释什么是自由泳。"));
+        assertFalse(AiChatService.looksLikeBusiness("游泳馆开放时间是什么？"));
+    }
+
+    @Test
+    void autoModePlainChatIsProgressiveNotAggregated() throws Exception {
+        // 用每片延迟 300ms 的假模型服务，记录两次 delta 的实际写出时间：
+        // 普通聊天走不带 tools 的流式通道，第二个片段应在第一个片段之后至少 ~300ms 到达（逐字流式），
+        // 而不是等回答结束才一起写出（Spring AI 启用 tools 时才会聚合）。
+        try (FakeModelServer slow = new FakeModelServer()) {
+            slow.setSlowDelayMs(300);
+            AiTools tools = new AiTools(bookingService, staffService, poolService, cleaningTaskMapper);
+            AiChatService auto = new AiChatService(
+                    AiModelHolder.configured(ChatClient.builder(testModel(slow)).build(), "fake-model"),
+                    tools, bookingService, new SseWriter(), "auto");
+
+            // 预热一次（首次调用包含 HTTP 客户端/类加载开销，不是聚合）；预热用独立会话，不影响下面的断言
+            auto.chat(new MockHttpSession(), user, "预热", new ByteArrayOutputStream());
+
+            List<Long> deltaTimes = java.util.Collections.synchronizedList(new ArrayList<>());
+            ByteArrayOutputStream out = new ByteArrayOutputStream() {
+                @Override
+                public void write(byte[] b, int off, int len) {
+                    String s = new String(b, off, len, StandardCharsets.UTF_8);
+                    if (s.startsWith("event: delta")) {
+                        deltaTimes.add(System.currentTimeMillis());
+                    }
+                    super.write(b, off, len);
+                }
+            };
+            auto.chat(session, user, "游泳前要注意什么？", out);
+
+            assertEquals("你好，我是智慧游泳馆的 AI 助手。", deltaText(parse(out.toString(StandardCharsets.UTF_8))));
+            assertEquals(2, deltaTimes.size(), "应收到两个 delta 片段");
+            long gap = deltaTimes.get(1) - deltaTimes.get(0);
+            assertTrue(gap >= 200, "第二个片段应在第一个片段之后按模型节奏到达，实际间隔 " + gap + "ms");
+        }
+    }
 }

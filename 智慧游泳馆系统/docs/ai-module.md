@@ -16,7 +16,8 @@
 | 文件 | 作用 |
 |---|---|
 | `AiChatController.java` | 接口：`POST /api/chat/stream`、`POST /api/chat/clear`、`POST /api/chat/confirm`、`GET /api/chat/history` |
-| `AiChatService.java` | 核心：组装消息、调用模型（工具模式 / JSON 意图模式）、流式写出 SSE、历史和确认执行 |
+| `AiChatService.java` | 核心：组装消息、按 `ai.mode` 路由（普通聊天逐字流式 / 业务 tools / JSON 意图）、流式写出 SSE、历史和确认执行 |
+| `AiStreamConfig.java` | 设置 `spring.http.response.flush.enabled=true`，让 `StreamingResponseBody` 的 `flush()` 生效，SSE 增量真正逐段推送 |
 | `AiTools.java` | `@Tool` 业务工具：查询余量、我的预约、发起预约、取消预约、在岗人员、待处理保洁任务 |
 | `AiModelConfig.java`、`AiModelHolder.java` | 读取环境变量配置，手工创建 `ChatClient`（没有密钥时不影响应用启动） |
 | `AiSystemPrompt.java` | 系统提示词（工具模式 / JSON 意图模式） |
@@ -56,15 +57,28 @@ mvn spring-boot:run
 ai:
   base-url: https://maas.opc.shangyuninfo.com/v1   # 尚云模型服务地址（OpenAI 兼容，保留 /v1）
   model: ${AI_MODEL:}                                # 模型名默认值（环境变量 OPENAI_MODEL 优先）
-  mode: tools                                        # tools=function calling；json=固定 JSON 意图
+  # auto = 默认：普通聊天走不带 tools 的流式通道（逐字输出）；业务问题走 tools 模式（见下文“交互模式与流式输出”）
+  # tools = 所有请求都用 function calling；json = 所有请求都走不带 tools 的 JSON 意图流式通道
+  mode: auto
   timeout-seconds: 120
 ```
 
 - 没有设置 `OPENAI_API_KEY` / `OPENAI_MODEL` 时，应用照常启动（登录、预约等不受影响）；
   调用 AI 接口会收到 `fault` 事件，提示缺少哪个配置，不会编造回答。
-- 默认使用 function calling（把 `AiTools` 的 `@Tool` 方法注册给模型）。
-  如果模型服务对带 `tools` 的请求返回 400（不支持工具调用），会自动改用 JSON 意图模式再试；
-  也可以直接把 `ai.mode` 设为 `json`。
+
+### 交互模式与流式输出（`ai.mode`）
+
+| 模式 | 说明 |
+|---|---|
+| `auto`（默认） | 命中业务关键词（预约/取消/余量/在岗/教练/救生员/保洁/泳池/号池等）的请求走 **tools 模式**（`@Tool` 调用，Spring AI 的 ToolCallingAdvisor 执行工具）；其余普通聊天走 **不带 tools 的流式通道**，逐字输出。漏判时普通通道也会把模型输出的 JSON 意图交给后端处理，不会丢业务能力。 |
+| `tools` | 所有请求都启用 tools，Spring AI 2.1.1 在启用 tools 时会先聚合响应再输出，页面是整段出现（不是逐字），仅建议调试或模型不支持普通流式时使用。 |
+| `json` | 所有请求都走不带 tools 的流式通道：模型对普通问题直接回答（逐字），对业务请求只输出一行 JSON 意图（见下文），后端解析并调用同一个 `AiTools` 工具，再把工具结果交给模型生成最终回答（第二段同样逐字）。模型不支持 tools（400）时自动改用此通道。 |
+
+**普通聊天逐字流式的实现说明**（对应组长验收反馈“普通聊天不是真正逐字流式”）：
+
+1. Spring AI 2.1.1 的 `ToolCallingAdvisor` 在启用 tools 时用 `ChatClientMessageAggregator` 聚合整个响应，所以 tools 模式下 delta 是回答完成后一起到达的。普通聊天不再带 tools，改为直连 `ChatClient...stream().content()`，每个模型片段对应一个 `delta`（`AiChatService.streamSmart`）。
+2. Spring Framework 7.1 的 `ServletServerHttpResponse.getBody()` 默认返回一个忽略 `flush()` 的包装流（`spring.http.response.flush.enabled` 默认 false），`StreamingResponseBody` 里 `SseWriter` 每次 `out.flush()` 都不生效，导致片段被缓冲到请求结束一次性发出。`AiStreamConfig` 在启动时设置该系统属性为 `true`，`flush()` 立即把 delta 推给浏览器。
+3. 验证：用每片延迟 300ms 的假模型服务，经真实后端 HTTP 读取 SSE，第二个 delta 在第一个之后约 370–400ms 到达（`AiChatServiceTest.autoModePlainChatIsProgressiveNotAggregated` 及手动计时脚本），而不是同时到达；连续发第二个问题（已预热）时尤其明显。
 
 ## 接口
 
@@ -192,9 +206,10 @@ ai:
 - 不要输出工具调用的原始 JSON 或过程细节。
 ```
 
-### JSON 意图模式（模型不支持 function calling 时）
+### JSON 意图模式（`auto` 漏判时的兜底 / `json` 模式 / 模型不支持 function calling 时）
 
-把 `ai.mode` 设为 `json`（或 tools 模式被模型服务以 400 拒绝时会自动切换）。模型对业务请求只输出一行 JSON，
+把 `ai.mode` 设为 `json`（或 tools 模式被模型服务以 400 拒绝、或 `auto` 漏判时），普通流式通道的系统提示词为
+`AiSystemPrompt.forJsonIntent`。模型对业务请求只输出一行 JSON（首个非空白字符为 `{` 时后端先缓冲，不显示给用户），
 后端解析后调用同一个 `AiTools` 工具，再把工具结果交给模型生成最终回答：
 
 ```json
@@ -254,14 +269,18 @@ ai:
 
 需要真实密钥的部分本机没有可用的尚云密钥，使用本机假模型服务（只模拟 OpenAI 兼容的流式接口，不访问外网）和真实 MySQL（smart_pool）验证了代码链路：
 
-- `mvn test`：25 个测试全部通过（`AiChatServiceTest` 17 个、`AiToolsTest` 8 个），覆盖普通聊天流式输出、
+- `mvn test`：30 个测试全部通过（`AiChatServiceTest` 22 个、`AiToolsTest` 8 个），覆盖普通聊天流式输出、
   历史保留三轮、check_availability/list_my_bookings 工具调用、预约与取消的待确认→确认执行→重复确认 404、
   普通用户查询保洁任务被拒绝、模型 500 错误不写历史并返回 fault、未配置密钥返回 fault、停止生成不写历史、
-  JSON 意图模式、模型不支持 tools 时自动退回 JSON 模式。
+  JSON 意图模式、模型不支持 tools 时自动退回 JSON 模式，以及 auto 模式路由（普通聊天不带 tools、
+  业务问题走 tools、漏判时改为 JSON 意图）和“普通聊天逐字流式”的到达时间（相邻 delta 间隔按模型节奏，不聚合）。
 - 真实后端 + 假模型 + MySQL 联调：登录 user → `POST /api/chat/stream` 收到 `delta`/`tool`/`confirm`/`done`；
   点击确认 `POST /api/chat/confirm` 后 booking 表新增记录（我的预约接口可见），重复确认返回 404；
   取消预约确认后状态变为 CANCELLED；`/api/chat/clear`、`/api/chat/history` 正常。
+- SSE 逐字计时（假模型每片延迟 400ms，经真实后端 HTTP）：预热后再提问，`delta` 片段分别在不同时间到达
+  （约 +370–400ms），确认 `spring.http.response.flush.enabled=true` 后 `flush()` 生效，不再等到回答结束一次性到达。
 - 未配置 `OPENAI_API_KEY` 时启动后端正常，`/api/chat/stream` 返回 `fault`：“缺少配置：后端环境变量 OPENAI_API_KEY 未设置…”。
 
-**仍需人工验证（真实尚云模型）**：设置 `OPENAI_API_KEY`、`OPENAI_MODEL` 后启动后端，确认模型是否支持 function calling
-（不支持时会自动改用 JSON 意图模式，日志里会有“模型服务不支持 tools，改用 JSON 意图模式”），并走一遍上面的测试用例。
+**真实尚云模型联调**：组长已用真实密钥验证过核心流程与确认后写库、取消后恢复余量等（PR #5 验收）；本次修复后
+普通聊天走不带 tools 的流式通道，建议组长再用真实模型确认一次普通聊天是逐字出现（先问一个普通问题，再问一个业务问题，
+业务问题仍会走 tools 模式）。若模型不支持 tools，会按上面的方式自动改用 JSON 意图流式通道。
