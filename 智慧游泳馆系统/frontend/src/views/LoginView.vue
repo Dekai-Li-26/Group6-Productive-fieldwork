@@ -2,17 +2,23 @@
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { login } from '../api/auth'
+import { login, register } from '../api/auth'
 import { useUserStore } from '../stores/user'
 import { homePathForRole } from '../constants'
+
+const USERNAME_PATTERN = /^[A-Za-z][A-Za-z0-9_]{2,19}$/
+const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d)\S{6,32}$/
 
 const route = useRoute()
 const router = useRouter()
 const store = useUserStore()
 const loading = ref(false)
+const mode = ref('login')
 const form = reactive({
   username: '',
+  realName: '',
   password: '',
+  confirmPassword: '',
 })
 
 async function handleLogin() {
@@ -38,6 +44,64 @@ async function handleLogin() {
     loading.value = false
   }
 }
+
+async function handleRegister() {
+  const username = form.username.trim()
+  const realName = form.realName.trim()
+  if (!USERNAME_PATTERN.test(username)) {
+    ElMessage.warning('用户名需为 3-20 位字母、数字或下划线，且以字母开头')
+    return
+  }
+  if (realName.length < 2 || realName.length > 20) {
+    ElMessage.warning('姓名长度需为 2-20 个字符')
+    return
+  }
+  if (!PASSWORD_PATTERN.test(form.password)) {
+    ElMessage.warning('密码需为 6-32 位，且同时包含字母和数字')
+    return
+  }
+  if (form.password !== form.confirmPassword) {
+    ElMessage.warning('两次输入的密码不一致')
+    return
+  }
+  loading.value = true
+  try {
+    const created = await register({
+      username,
+      realName,
+      password: form.password,
+    })
+    form.username = created?.username || username.toLowerCase()
+    form.realName = ''
+    form.password = ''
+    form.confirmPassword = ''
+    mode.value = 'login'
+    ElMessage.success('注册成功，请使用新账号登录')
+  } catch (error) {
+    ElMessage.error(error.message || '注册失败')
+  } finally {
+    loading.value = false
+  }
+}
+
+function switchMode(nextMode) {
+  if (loading.value || mode.value === nextMode) return
+  mode.value = nextMode
+  form.password = ''
+  form.confirmPassword = ''
+  if (nextMode === 'register') {
+    form.realName = ''
+  }
+}
+
+function handleSubmit() {
+  if (loading.value) return
+  if (mode.value === 'login') {
+    handleLogin()
+  } else {
+    handleRegister()
+  }
+}
 </script>
 
 <template>
@@ -55,30 +119,59 @@ async function handleLogin() {
       <el-card class="login-card" shadow="never">
         <template #header>
           <div class="card-heading">
-            <div class="card-title">登录系统</div>
-            <div class="card-subtitle">管理员与普通用户使用各自账号登录</div>
+            <div class="card-title">{{ mode === 'login' ? '登录系统' : '创建账号' }}</div>
+            <div class="card-subtitle">
+              {{ mode === 'login' ? '管理员与普通用户使用各自账号登录' : '注册普通用户账号，注册成功后使用账号登录' }}
+            </div>
           </div>
         </template>
 
-        <el-form label-position="top" @submit.prevent="handleLogin">
+        <el-form label-position="top" @submit.prevent="handleSubmit">
           <el-form-item label="用户名">
             <el-input
               v-model="form.username"
               size="large"
               placeholder="请输入用户名"
               autocomplete="username"
-              @keyup.enter="handleLogin"
+              @keyup.enter="handleSubmit"
             />
+            <div v-if="mode === 'register'" class="form-hint">
+              3-20 位字母、数字或下划线，以字母开头
+            </div>
           </el-form-item>
-          <el-form-item label="密码">
+          <el-form-item v-if="mode === 'register'" label="姓名 / 昵称">
+            <el-input
+              v-model="form.realName"
+              size="large"
+              placeholder="请输入姓名或昵称"
+              autocomplete="name"
+              @keyup.enter="handleSubmit"
+            />
+            <div class="form-hint">2-20 个字符，会显示在页面右上角</div>
+          </el-form-item>
+          <el-form-item :label="mode === 'login' ? '密码' : '设置密码'">
             <el-input
               v-model="form.password"
               size="large"
               type="password"
               show-password
-              placeholder="请输入密码"
-              autocomplete="current-password"
-              @keyup.enter="handleLogin"
+              :placeholder="mode === 'login' ? '请输入密码' : '请设置密码'"
+              :autocomplete="mode === 'login' ? 'current-password' : 'new-password'"
+              @keyup.enter="handleSubmit"
+            />
+            <div v-if="mode === 'register'" class="form-hint">
+              6-32 位，同时包含字母和数字
+            </div>
+          </el-form-item>
+          <el-form-item v-if="mode === 'register'" label="确认密码">
+            <el-input
+              v-model="form.confirmPassword"
+              size="large"
+              type="password"
+              show-password
+              placeholder="请再次输入密码"
+              autocomplete="new-password"
+              @keyup.enter="handleSubmit"
             />
           </el-form-item>
           <el-button
@@ -86,17 +179,33 @@ async function handleLogin() {
             type="primary"
             size="large"
             :loading="loading"
-            @click="handleLogin"
+            @click="handleSubmit"
           >
-            登录
+            {{ mode === 'login' ? '登录' : '注册并返回登录' }}
           </el-button>
         </el-form>
 
-        <div class="demo-accounts">
+        <div class="auth-switch">
+          <template v-if="mode === 'login'">
+            还没有账号？
+            <button type="button" class="switch-link" @click="switchMode('register')">立即注册</button>
+          </template>
+          <template v-else>
+            已有账号？
+            <button type="button" class="switch-link" @click="switchMode('login')">返回登录</button>
+          </template>
+        </div>
+
+        <div v-if="mode === 'login'" class="demo-accounts">
           <div class="demo-title">演示账号</div>
           <div>管理员：admin / admin123</div>
           <div>普通用户：user / user123</div>
           <div class="demo-hint">管理员登录后进入管理首页，普通用户登录后进入泳池预约。</div>
+        </div>
+        <div v-else class="demo-accounts register-accounts">
+          <div class="demo-title">注册说明</div>
+          <div>注册后默认是普通用户，可预约泳池并使用 AI 助手。</div>
+          <div class="demo-hint">管理员账号由系统初始化数据提供，不开放自助注册。</div>
         </div>
       </el-card>
     </div>
@@ -228,6 +337,37 @@ async function handleLogin() {
   border-color: #135d98;
 }
 
+.form-hint {
+  width: 100%;
+  margin-top: 5px;
+  color: #8a9bac;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.auth-switch {
+  margin-top: 16px;
+  color: #6d8498;
+  font-size: 13px;
+  text-align: center;
+}
+
+.switch-link {
+  padding: 0;
+  border: 0;
+  margin-left: 4px;
+  color: #1a6fb0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch-link:hover {
+  color: #135d98;
+  text-decoration: underline;
+}
+
 .demo-accounts {
   margin-top: 24px;
   padding: 12px 14px;
@@ -247,6 +387,12 @@ async function handleLogin() {
   margin-top: 4px;
   color: #8a939d;
   font-size: 12px;
+}
+
+.register-accounts {
+  margin-top: 18px;
+  background: #eef7ff;
+  color: #385b79;
 }
 
 @media (max-width: 760px) {

@@ -2,7 +2,7 @@
 
 生产实习第六组最终项目。
 
-当前已经完成全组共用的基础框架：后端基础工程、登录与角色校验、数据库表和初始化数据、5 个实体及 Mapper；前端登录页、主布局、路由守卫、管理员端与用户端角色视图，以及组长负责的泳池预约模块、平卫贺负责的教练/救生员登记模块、封越珩负责的 AI 助手模块、张雪松负责的后勤管理模块。管理员登录后进入管理首页，普通用户登录后进入泳池预约页；普通用户侧边栏只有“泳池预约、AI 助手”，管理员侧边栏还有“教练 / 救生员、后勤管理、管理首页”，顶部显示“管理端”。
+当前已经完成全组共用的基础框架：后端基础工程、登录与角色校验、**用户自助注册**、数据库表和初始化数据、5 个实体及 Mapper；前端登录/注册页、主布局、路由守卫、管理员端与用户端角色视图，以及组长负责的泳池预约模块、平卫贺负责的教练/救生员登记模块、封越珩负责的 AI 助手模块、张雪松负责的后勤管理模块。注册只创建普通用户，管理员账号由初始化数据提供。管理员登录后进入管理首页，普通用户登录后进入泳池预约页；普通用户侧边栏只有“泳池预约、AI 助手”，管理员侧边栏还有“教练 / 救生员、后勤管理、管理首页”，顶部显示“管理端”。
 
 ## 目录结构
 
@@ -46,6 +46,8 @@ Get-Content -LiteralPath database\schema.sql -Raw -Encoding UTF8 | & "D:\MySQL-8
 普通用户：user / user123
 ```
 
+登录页支持新用户自助注册；注册成功后回到登录状态，使用新账号登录。初始化的 `admin`、`user` 账号继续保留，注册入口不会创建管理员。
+
 ### 2. 启动后端
 
 ```powershell
@@ -85,6 +87,7 @@ npm run dev
 - 统一返回：`common/Result`、`common/PageResult`
 - 统一异常：`exception/BusinessException`、`exception/GlobalExceptionHandler`
 - 登录与角色：`AuthService`、`AuthController`
+- 注册与登录规则：用户名 3-20 位字母、数字或下划线且以字母开头；密码 6-32 位并同时包含字母和数字；姓名/昵称 2-20 个字符；用户名重复返回 409
 - Session 用户信息：`common/LoginUser`、`common/SessionKeys`
 - 登录拦截和管理员校验：`security/AuthInterceptor`、`security/AdminOnly`
 - MyBatis-Plus 分页配置：`config/MybatisPlusConfig`
@@ -94,15 +97,18 @@ npm run dev
 - 5 个实体：`SysUser`、`Pool`、`Booking`、`Staff`、`CleaningTask`
 - 5 个 Mapper：`SysUserMapper`、`PoolMapper`、`BookingMapper`、`StaffMapper`、`CleaningTaskMapper`
 
-登录接口：
+登录与注册接口：
 
 ```text
 POST /api/auth/login     请求体 { "username": "...", "password": "..." }
+POST /api/auth/register  请求体 { "username": "...", "password": "...", "realName": "..." }
 POST /api/auth/logout
 GET  /api/auth/me
 ```
 
-除 `/api/auth/login` 外，所有 `/api/**` 接口都需要登录。
+注册接口只创建 `USER` 角色，忽略前端传入的 `role`；用户名统一转换为小写，密码用 PBKDF2 加盐哈希保存，不返回密码字段。用户名重复时返回 409，数据库唯一索引同时兜底并发注册。
+
+除 `/api/auth/login`、`/api/auth/register` 外，所有 `/api/**` 接口都需要登录。
 管理员接口或类加上 `@AdminOnly`，普通用户访问会返回 403。
 
 业务代码中请从 Session 获取当前用户，不要相信前端传入的 `userId`、`role`。
@@ -164,7 +170,7 @@ AI 助手可正常聊天，并通过工具查询余量、我的预约、在岗�
 
 ### 前端
 
-- 登录页：`src/views/LoginView.vue`
+- 登录/注册页：`src/views/LoginView.vue`（同一入口切换“登录 / 立即注册”，注册成功后回到登录并预填用户名）
 - 主布局：`src/layouts/MainLayout.vue`
 - 路由守卫：`src/router/index.js`
 - 用户状态：`src/stores/user.js`
@@ -174,10 +180,10 @@ AI 助手可正常聊天，并通过工具查询余量、我的预约、在岗�
   - `BookingView.vue` 泳池预约、余量查询、我的预约和管理员全部预约
   - `StaffView.vue` 教练/救生员登记、筛选、分页、证书状态和增删改
   - `LogisticsView.vue` 后勤管理：保洁任务筛选分页、增删改、标记完成，5 个泳池灯源开关
-  - `LoginView.vue` 登录
+  - `LoginView.vue` 登录与注册
   - `AssistantView.vue` AI 助手（封越珩）：流式对话、工具调用记录、确认卡片、停止生成、清空上下文、历史恢复
 - 路由：
-  - `/login` 登录
+  - `/login` 登录 / 注册
   - `/admin` 管理首页（管理员）
   - `/booking` 泳池预约
   - `/staff` 教练/救生员（管理员）
@@ -203,6 +209,7 @@ AI 助手可正常聊天，并通过工具查询余量、我的预约、在岗�
 
 | 负责人 | 模块 | 当前状态 |
 |---|---|---|
+| 李德凯 | 登录与注册 | 已完成：统一登录、自助注册、密码校验与 PBKDF2 哈希、角色守卫、Session 轮换与退出销毁 |
 | 李德凯 | 泳池预约 | 已完成：泳池列表、余量、预约、我的预约、取消、管理员全部预约 |
 | 封越珩 | AI 助手 | 已完成：普通聊天（SSE 事件流）、多轮对话、停止生成、清空上下文、工具调用（余量/我的预约/预约确认/取消确认/在岗/保洁）、确认卡片；见 [AI 助手模块说明](docs/ai-module.md) |
 | 平卫贺 | 教练/救生员 | 已完成：Staff CRUD、证书到期判断、在岗查询、筛选分页；已合并 PR #4 |
@@ -212,7 +219,7 @@ AI 助手可正常聊天，并通过工具查询余量、我的预约、在岗�
 
 ## 测试与验收
 
-2026-12-30 对当前主分支完成回归：后端 37 个自动化测试全部通过，前端构建通过；登录与权限、泳池预约、教练/救生员、后勤管理、真实模型 AI 助手和页面操作均完成验证。
+2026-12-30 对当前主分支完成回归：后端 44 个自动化测试全部通过，前端构建通过；注册/登录与权限、泳池预约、教练/救生员、后勤管理、真实模型 AI 助手和页面操作均完成验证。注册测试覆盖非法输入、弱密码、重复用户名、并发唯一键兜底、小写用户名归一和仅创建普通用户。
 
 详细测试记录、页面截图、已知问题和后续建议见 [测试与验收报告](docs/test-report.md)。
 

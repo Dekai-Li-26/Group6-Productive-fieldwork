@@ -24,9 +24,17 @@ public class AuthController {
     public record LoginRequest(String username, String password) {
     }
 
+    public record RegisterRequest(String username, String password, String realName) {
+    }
+
     @PostMapping("/login")
     public Result<LoginUser> login(@RequestBody LoginRequest body, HttpServletRequest request) {
         return Result.ok(authService.login(body.username(), body.password(), request));
+    }
+
+    @PostMapping("/register")
+    public Result<LoginUser> register(@RequestBody RegisterRequest body) {
+        return Result.ok(authService.register(body.username(), body.password(), body.realName()));
     }
 
     @GetMapping("/me")
