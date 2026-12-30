@@ -133,11 +133,11 @@ const modules = [
   padding: 34px 38px;
   overflow: hidden;
   border-radius: 18px;
-  color: #ecfbf7;
+  color: #eaf6ff;
   background:
-    radial-gradient(circle at 88% 18%, rgba(147, 227, 205, 0.28), transparent 32%),
-    linear-gradient(125deg, #114b44 0%, #0c3532 100%);
-  box-shadow: 0 16px 34px rgba(14, 62, 56, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    radial-gradient(circle at 88% 18%, rgba(125, 206, 247, 0.32), transparent 32%),
+    linear-gradient(125deg, #0e4b88 0%, #092e57 100%);
+  box-shadow: 0 16px 34px rgba(11, 48, 88, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 .welcome-banner::after {
@@ -146,9 +146,9 @@ const modules = [
   bottom: -170px;
   width: 370px;
   height: 370px;
-  border: 1px solid rgba(184, 239, 224, 0.16);
+  border: 1px solid rgba(165, 218, 252, 0.18);
   border-radius: 50%;
-  box-shadow: 0 0 0 28px rgba(184, 239, 224, 0.035), 0 0 0 58px rgba(184, 239, 224, 0.025);
+  box-shadow: 0 0 0 28px rgba(165, 218, 252, 0.04), 0 0 0 58px rgba(165, 218, 252, 0.028);
   content: "";
   pointer-events: none;
 }
@@ -163,7 +163,7 @@ const modules = [
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #a9e6d5;
+  color: #a9dbff;
   font-size: 12px;
   letter-spacing: 1px;
 }
@@ -178,7 +178,7 @@ const modules = [
 .welcome-copy p {
   max-width: 720px;
   margin: 0;
-  color: #b8d9d1;
+  color: #c5def4;
   font-size: 14px;
   line-height: 1.8;
 }
@@ -189,9 +189,9 @@ const modules = [
   height: 84px;
   flex: none;
   place-items: center;
-  border: 1px solid rgba(171, 230, 214, 0.28);
+  border: 1px solid rgba(165, 215, 249, 0.32);
   border-radius: 24px;
-  color: #b5eedf;
+  color: #bfe4ff;
   font-size: 42px;
   background: rgba(255, 255, 255, 0.07);
 }
@@ -212,7 +212,7 @@ const modules = [
   align-items: center;
   gap: 9px;
   margin: 0;
-  color: #173f3b;
+  color: #172a3f;
   font-size: 20px;
 }
 
@@ -220,14 +220,14 @@ const modules = [
   width: 4px;
   height: 19px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #1f927d, #9be4cf);
-  box-shadow: 0 2px 6px rgba(28, 116, 103, 0.18);
+  background: linear-gradient(180deg, #1a7ac2, #8fcff5);
+  box-shadow: 0 2px 6px rgba(26, 111, 176, 0.2);
   content: "";
 }
 
 .section-heading p {
   margin: 4px 0 0;
-  color: #7d9692;
+  color: #7d8a96;
   font-size: 13px;
 }
 
@@ -242,11 +242,11 @@ const modules = [
   display: block;
   padding: 22px 22px 18px;
   overflow: hidden;
-  border: 1px solid #dbe9e6;
+  border: 1px solid #d7e6f3;
   border-radius: 14px;
   color: inherit;
-  background: linear-gradient(180deg, #fff 0%, #fcfefd 100%);
-  box-shadow: 0 8px 24px rgba(20, 70, 62, 0.045);
+  background: linear-gradient(180deg, #fff 0%, #fcfdfe 100%);
+  box-shadow: 0 8px 24px rgba(14, 47, 82, 0.05);
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
@@ -256,15 +256,15 @@ const modules = [
   right: 22px;
   left: 22px;
   height: 2px;
-  background: linear-gradient(90deg, rgba(27, 135, 116, 0.5), rgba(156, 230, 207, 0));
+  background: linear-gradient(90deg, rgba(26, 111, 176, 0.55), rgba(143, 207, 245, 0));
   content: "";
   pointer-events: none;
 }
 
 .module-card:hover {
-  border-color: #9dcfc2;
+  border-color: #93b9da;
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(26, 81, 70, 0.1);
+  box-shadow: 0 14px 30px rgba(25, 82, 132, 0.12);
 }
 
 .module-top {
@@ -279,30 +279,30 @@ const modules = [
   height: 42px;
   place-items: center;
   border-radius: 11px;
-  color: #116c5d;
+  color: #0e67aa;
   font-size: 22px;
-  background: linear-gradient(145deg, #edf9f6, #dff2ed);
-  box-shadow: inset 0 0 0 1px rgba(28, 116, 103, 0.07);
+  background: linear-gradient(145deg, #eaf6ff, #d7ebfb);
+  box-shadow: inset 0 0 0 1px rgba(26, 111, 176, 0.09);
 }
 
 .module-tag {
   padding: 4px 9px;
   border-radius: 999px;
-  color: #79938e;
+  color: #798693;
   font-size: 11px;
-  background: #f4f9f8;
+  background: #f1f7fc;
 }
 
 .module-card h3 {
   margin: 15px 0 7px;
-  color: #1b433e;
+  color: #1b2e43;
   font-size: 18px;
 }
 
 .module-card p {
   min-height: 48px;
   margin: 0;
-  color: #718984;
+  color: #717d89;
   font-size: 13px;
   line-height: 1.8;
 }
@@ -312,7 +312,7 @@ const modules = [
   align-items: center;
   gap: 4px;
   margin-top: 14px;
-  color: #0d6b5d;
+  color: #1468a8;
   font-size: 13px;
   font-weight: 600;
 }
@@ -322,10 +322,10 @@ const modules = [
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 24px;
   padding: 20px 8px;
-  border: 1px solid #dbe9e6;
+  border: 1px solid #d7e6f3;
   border-radius: 14px;
-  background: linear-gradient(180deg, #fff 0%, #fcfefd 100%);
-  box-shadow: 0 8px 24px rgba(20, 70, 62, 0.045);
+  background: linear-gradient(180deg, #fff 0%, #fcfdfe 100%);
+  box-shadow: 0 8px 24px rgba(14, 47, 82, 0.05);
 }
 
 .info-item {
@@ -333,7 +333,7 @@ const modules = [
   flex-direction: column;
   gap: 6px;
   padding: 0 22px;
-  border-left: 1px solid #edf3f1;
+  border-left: 1px solid #edf0f3;
 }
 
 .info-item:first-child {
@@ -341,17 +341,17 @@ const modules = [
 }
 
 .info-item span {
-  color: #8ba09c;
+  color: #8b95a0;
   font-size: 12px;
 }
 
 .info-item strong {
-  color: #204843;
+  color: #1f3649;
   font-size: 17px;
 }
 
 .admin-text {
-  color: #8b6a20 !important;
+  color: #1a6fb0 !important;
 }
 
 @media (max-width: 860px) {

@@ -391,7 +391,7 @@ onMounted(async () => {
 }
 
 .eyebrow {
-  color: #7e9993;
+  color: #7e8c99;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -409,9 +409,9 @@ onMounted(async () => {
 
 .total-badge {
   padding: 8px 14px;
-  border: 1px solid #d5e8e3;
+  border: 1px solid #d5dee8;
   border-radius: 10px;
-  color: #6d8882;
+  color: #6d7a88;
   font-size: 13px;
   background: rgba(255, 255, 255, 0.78);
   white-space: nowrap;
@@ -419,7 +419,7 @@ onMounted(async () => {
 
 .filter-card {
   margin-top: 20px;
-  border-color: #dce9e6;
+  border-color: #dce2e9;
   border-radius: 12px;
 }
 
@@ -441,13 +441,13 @@ onMounted(async () => {
 }
 
 .field-label {
-  color: #7b9590;
+  color: #7b8895;
   font-size: 12px;
 }
 
 .table-card {
   margin-top: 18px;
-  border-color: #dce9e6;
+  border-color: #dce2e9;
   border-radius: 12px;
 }
 
@@ -456,11 +456,11 @@ onMounted(async () => {
 }
 
 .staff-table {
-  --el-table-border-color: #edf3f1;
-  --el-table-header-bg-color: #f4faf8;
-  --el-table-header-text-color: #426760;
-  --el-table-text-color: #315650;
-  --el-table-row-hover-bg-color: #f7fbfa;
+  --el-table-border-color: #edf0f3;
+  --el-table-header-bg-color: #f4f7fa;
+  --el-table-header-text-color: #425467;
+  --el-table-text-color: #314356;
+  --el-table-row-hover-bg-color: #f7f9fb;
   font-size: 13px;
 }
 

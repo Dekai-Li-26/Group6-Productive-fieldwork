@@ -110,9 +110,9 @@ async function handleLogin() {
   place-items: center;
   padding: 40px 24px;
   background:
-    radial-gradient(circle at 15% 15%, rgba(131, 217, 194, 0.35), transparent 35%),
-    radial-gradient(circle at 85% 85%, rgba(79, 164, 183, 0.22), transparent 32%),
-    #eef6f4;
+    radial-gradient(circle at 15% 15%, rgba(130, 178, 218, 0.35), transparent 35%),
+    radial-gradient(circle at 85% 85%, rgba(77, 136, 185, 0.22), transparent 32%),
+    #eef2f6;
 }
 
 .login-panel {
@@ -120,26 +120,28 @@ async function handleLogin() {
   grid-template-columns: 1.05fr 1fr;
   width: min(980px, 100%);
   overflow: hidden;
-  border: 1px solid #d7e8e4;
+  border: 1px solid #d7e0e8;
   border-radius: 22px;
   background: #fff;
-  box-shadow: 0 22px 56px rgba(15, 62, 57, 0.14);
+  box-shadow: 0 22px 56px rgba(15, 37, 62, 0.14);
 }
 
 .login-intro {
   position: relative;
   min-height: 500px;
   padding: 58px 54px;
-  color: #eaf9f5;
-  background: linear-gradient(145deg, #0f4c45 0%, #0b3734 100%);
+  color: #eaf2f9;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(113, 192, 239, 0.26), transparent 34%),
+    linear-gradient(145deg, #0c3e73 0%, #082646 100%);
 }
 
 .login-badge {
   display: inline-block;
   padding: 5px 12px;
-  border: 1px solid rgba(166, 235, 216, 0.5);
+  border: 1px solid rgba(165, 204, 236, 0.5);
   border-radius: 999px;
-  color: #a6ebd8;
+  color: #b8e1ff;
   font-size: 11px;
   letter-spacing: 2px;
 }
@@ -154,7 +156,7 @@ async function handleLogin() {
 
 .login-intro p {
   margin: 0;
-  color: #a7d4cb;
+  color: #b6d6f0;
   font-size: 15px;
   letter-spacing: 0.5px;
 }
@@ -170,7 +172,7 @@ async function handleLogin() {
   display: block;
   height: 1px;
   margin-top: 13px;
-  background: linear-gradient(90deg, #79d8c2, transparent);
+  background: linear-gradient(90deg, #78add9, transparent);
   opacity: 0.75;
 }
 
@@ -203,47 +205,47 @@ async function handleLogin() {
 }
 
 .card-title {
-  color: #173f3b;
+  color: #172a3f;
   font-size: 26px;
   font-weight: 700;
 }
 
 .card-subtitle {
   margin-top: 5px;
-  color: #7d9692;
+  color: #7d8a96;
   font-size: 14px;
 }
 
 .login-button {
   width: 100%;
   margin-top: 8px;
-  background: #146b5e;
-  border-color: #146b5e;
+  background: #1a6fb0;
+  border-color: #1a6fb0;
 }
 
 .login-button:hover {
-  background: #0e5b50;
-  border-color: #0e5b50;
+  background: #135d98;
+  border-color: #135d98;
 }
 
 .demo-accounts {
   margin-top: 24px;
   padding: 12px 14px;
   border-radius: 9px;
-  background: #f3f8f7;
-  color: #627c78;
+  background: #f3f5f8;
+  color: #626f7c;
   font-size: 13px;
   line-height: 1.8;
 }
 
 .demo-title {
-  color: #3e615d;
+  color: #3e4f61;
   font-weight: 600;
 }
 
 .demo-hint {
   margin-top: 4px;
-  color: #8a9d99;
+  color: #8a939d;
   font-size: 12px;
 }
 

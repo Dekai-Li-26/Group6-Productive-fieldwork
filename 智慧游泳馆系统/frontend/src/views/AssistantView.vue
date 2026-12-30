@@ -441,7 +441,7 @@ onBeforeUnmount(() => {
 }
 
 .eyebrow {
-  color: #7e9993;
+  color: #7e8c99;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -468,8 +468,8 @@ onBeforeUnmount(() => {
 
 .chat-top {
   padding: 14px 18px;
-  border-bottom: 1px solid #e7f0ee;
-  background: #f8fbfa;
+  border-bottom: 1px solid #e7ecf0;
+  background: #f8fafb;
 }
 
 .chat-identity {
@@ -486,18 +486,18 @@ onBeforeUnmount(() => {
   border-radius: 11px;
   color: #fff;
   font-weight: 700;
-  background: linear-gradient(135deg, #1c7467, #0d4a43);
+  background: linear-gradient(135deg, #2268a1, #0c294b);
 }
 
 .identity-name {
-  color: #1b433e;
+  color: #1b2e43;
   font-size: 14px;
   font-weight: 600;
 }
 
 .identity-note {
   margin-top: 3px;
-  color: #7f9893;
+  color: #7f8c98;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -515,7 +515,7 @@ onBeforeUnmount(() => {
 }
 
 .empty-title {
-  color: #1b433e;
+  color: #1b2e43;
   font-size: 18px;
   font-weight: 700;
 }
@@ -523,7 +523,7 @@ onBeforeUnmount(() => {
 .empty-note {
   margin: 8px auto 16px;
   max-width: 520px;
-  color: #7a938e;
+  color: #7a8693;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -537,17 +537,17 @@ onBeforeUnmount(() => {
 
 .chip {
   padding: 6px 12px;
-  border: 1px solid #cfe2de;
+  border: 1px solid #cfd8e2;
   border-radius: 999px;
-  color: #28695e;
+  color: #274c6a;
   font-size: 12px;
-  background: #f3faf8;
+  background: #f3f7fa;
   cursor: pointer;
 }
 
 .chip:hover:not(:disabled) {
-  border-color: #79bfb1;
-  background: #e9f6f3;
+  border-color: #78a0c0;
+  background: #e9f0f6;
 }
 
 .chip:disabled {
@@ -572,16 +572,16 @@ onBeforeUnmount(() => {
   flex: none;
   place-items: center;
   border-radius: 50%;
-  color: #0f5a50;
+  color: #135489;
   font-size: 12px;
   font-weight: 700;
-  background: #dcf3ed;
+  background: #dce9f3;
 }
 
 .bubble {
   max-width: 82%;
   padding: 11px 14px;
-  border: 1px solid #e0ece9;
+  border: 1px solid #e0e6ec;
   border-radius: 4px 14px 14px 14px;
   background: #fff;
 }
@@ -590,7 +590,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 14px 4px 14px 14px;
   color: #fff;
-  background: #126d5f;
+  background: #1a6fb0;
 }
 
 .bubble-text {
@@ -601,7 +601,7 @@ onBeforeUnmount(() => {
 }
 
 .cursor {
-  color: #0d6b5d;
+  color: #0f5d9c;
   animation: blink 1s step-end infinite;
 }
 
@@ -624,9 +624,9 @@ onBeforeUnmount(() => {
 .tool-box {
   margin-top: 10px;
   padding: 8px 10px;
-  border-left: 3px solid #2a8c7d;
+  border-left: 3px solid #327bb7;
   border-radius: 0 8px 8px 0;
-  background: #f4faf8;
+  background: #f4f7fa;
 }
 
 .tool-toggle {
@@ -636,7 +636,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 0;
   border: 0;
-  color: #1c5f55;
+  color: #255c89;
   font-size: 12px;
   font-weight: 600;
   text-align: left;
@@ -648,18 +648,18 @@ onBeforeUnmount(() => {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2a8c7d;
+  background: #327bb7;
 }
 
 .tool-more {
   margin-left: auto;
-  color: #7d9893;
+  color: #7d8a98;
   font-weight: 400;
 }
 
 .tool-summary {
   margin-top: 5px;
-  color: #4d6d68;
+  color: #4d5d6d;
   font-size: 12px;
   line-height: 1.65;
   word-break: break-word;
@@ -668,7 +668,7 @@ onBeforeUnmount(() => {
 .tool-detail {
   margin-top: 6px;
   padding-top: 6px;
-  border-top: 1px dashed #cfe2de;
+  border-top: 1px dashed #cfd8e2;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -678,12 +678,12 @@ onBeforeUnmount(() => {
   display: flex;
   gap: 6px;
   font-size: 12px;
-  color: #5d7a75;
+  color: #5d6b7a;
 }
 
 .detail-line b {
   flex: none;
-  color: #365c56;
+  color: #36495c;
 }
 
 .detail-line code {
@@ -702,8 +702,8 @@ onBeforeUnmount(() => {
 }
 
 .confirm-card.done {
-  border-color: #b7dccf;
-  background: #f3fbf8;
+  border-color: #b7cadc;
+  background: #f3f7fb;
 }
 
 .confirm-card.failed {
@@ -712,8 +712,8 @@ onBeforeUnmount(() => {
 }
 
 .confirm-card.cancelled {
-  border-color: #d7e0de;
-  background: #f7f9f9;
+  border-color: #d7dce0;
+  background: #f7f8f9;
 }
 
 .confirm-head {
@@ -778,7 +778,7 @@ onBeforeUnmount(() => {
 }
 
 .confirm-result.done {
-  color: #1c6f5f;
+  color: #23659b;
 }
 
 .confirm-result.failed {
@@ -786,7 +786,7 @@ onBeforeUnmount(() => {
 }
 
 .confirm-result.cancelled {
-  color: #7d918d;
+  color: #7d8791;
 }
 
 .thinking {
@@ -794,7 +794,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 4px;
   margin: 4px 0 10px 40px;
-  color: #7c9590;
+  color: #7c8895;
   font-size: 12px;
 }
 
@@ -802,7 +802,7 @@ onBeforeUnmount(() => {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #7c9590;
+  background: #7c8895;
   animation: bounce 1s infinite ease-in-out;
 }
 
@@ -836,8 +836,8 @@ onBeforeUnmount(() => {
 
 .chat-input {
   padding: 12px 16px 14px;
-  border-top: 1px solid #e7f0ee;
-  background: #fbfdfd;
+  border-top: 1px solid #e7ecf0;
+  background: #fbfcfd;
 }
 
 .chat-input-bar {
@@ -850,7 +850,7 @@ onBeforeUnmount(() => {
 
 .char-count {
   margin-right: auto;
-  color: #9aa9a6;
+  color: #9aa2a9;
   font-size: 12px;
 }
 
@@ -866,7 +866,7 @@ onBeforeUnmount(() => {
 
 .side-card h3 {
   margin: 0 0 10px;
-  color: #1b433e;
+  color: #1b2e43;
   font-size: 15px;
 }
 
@@ -875,19 +875,19 @@ onBeforeUnmount(() => {
   width: 100%;
   margin-bottom: 7px;
   padding: 8px 10px;
-  border: 1px solid #e0ece9;
+  border: 1px solid #e0e6ec;
   border-radius: 9px;
-  color: #2f655d;
+  color: #2e4d66;
   font-size: 12px;
   line-height: 1.5;
   text-align: left;
-  background: #f8fbfa;
+  background: #f8fafb;
   cursor: pointer;
 }
 
 .side-question:hover:not(:disabled) {
-  border-color: #9acfc2;
-  background: #eef8f5;
+  border-color: #99b7d0;
+  background: #eef4f8;
 }
 
 .side-question:disabled {
@@ -898,18 +898,18 @@ onBeforeUnmount(() => {
 .side-list {
   margin: 0;
   padding-left: 16px;
-  color: #56716d;
+  color: #566371;
   font-size: 12px;
   line-height: 1.85;
 }
 
 .side-list b {
-  color: #2f5a54;
+  color: #2f445a;
 }
 
 .side-tip p {
   margin: 0;
-  color: #6f8a85;
+  color: #6f7c8a;
   font-size: 12px;
   line-height: 1.75;
 }

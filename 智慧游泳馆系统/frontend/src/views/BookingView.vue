@@ -363,7 +363,7 @@ onMounted(reloadAll)
 }
 
 .eyebrow {
-  color: #7e9993;
+  color: #7e8c99;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -378,23 +378,23 @@ onMounted(reloadAll)
   align-items: baseline;
   gap: 5px;
   padding: 11px 16px;
-  border: 1px solid #d5e8e3;
+  border: 1px solid #d5dee8;
   border-radius: 12px;
-  color: #6d8882;
+  color: #6d7a88;
   font-size: 12px;
   background: rgba(255, 255, 255, 0.78);
   white-space: nowrap;
 }
 
 .capacity-badge strong {
-  color: #0c6a5c;
+  color: #0d5c9c;
   font-size: 24px;
   line-height: 1;
 }
 
 .filter-card {
   margin-top: 20px;
-  border-color: #dce9e6;
+  border-color: #dce2e9;
   border-radius: 12px;
 }
 
@@ -416,7 +416,7 @@ onMounted(reloadAll)
 }
 
 .field-label {
-  color: #7b9590;
+  color: #7b8895;
   font-size: 12px;
 }
 
@@ -425,7 +425,7 @@ onMounted(reloadAll)
   min-width: 280px;
   margin-left: 6px;
   padding-bottom: 9px;
-  color: #819994;
+  color: #818d99;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -449,19 +449,19 @@ onMounted(reloadAll)
 
 .section-heading h2 {
   margin: 0;
-  color: #1a423d;
+  color: #1a2d42;
   font-size: 18px;
   font-weight: 700;
 }
 
 .section-heading p {
   margin: 5px 0 0;
-  color: #839a95;
+  color: #838e9a;
   font-size: 12px;
 }
 
 .section-note {
-  color: #859d98;
+  color: #85919d;
   font-size: 12px;
 }
 
@@ -476,15 +476,15 @@ onMounted(reloadAll)
   display: flex;
   flex-direction: column;
   padding: 17px 16px 15px;
-  border: 1px solid #dce9e6;
+  border: 1px solid #dce2e9;
   border-radius: 13px;
   background: #fff;
-  box-shadow: 0 6px 16px rgba(30, 79, 69, 0.04);
+  box-shadow: 0 6px 16px rgba(29, 57, 80, 0.04);
 }
 
 .pool-card.is-full,
 .pool-card.is-started {
-  background: #fafcfc;
+  background: #fafbfc;
 }
 
 .pool-card-head {
@@ -495,13 +495,13 @@ onMounted(reloadAll)
 }
 
 .pool-number {
-  color: #77938d;
+  color: #778593;
   font-size: 12px;
 }
 
 .pool-card h3 {
   margin: 3px 0 0;
-  color: #1d443f;
+  color: #1d2f44;
   font-size: 16px;
 }
 
@@ -517,13 +517,13 @@ onMounted(reloadAll)
 }
 
 .remaining-row strong {
-  color: #0c6a5c;
+  color: #0d5c9c;
   font-size: 35px;
   line-height: 1;
 }
 
 .remaining-row span {
-  color: #7d9691;
+  color: #7d8a96;
   font-size: 12px;
 }
 
@@ -532,20 +532,20 @@ onMounted(reloadAll)
   flex-direction: column;
   gap: 3px;
   margin-bottom: 14px;
-  color: #8a9f9b;
+  color: #8a949f;
   font-size: 11px;
 }
 
 .reserve-button {
   width: 100%;
   margin-top: auto;
-  border-color: #126d5f;
-  background: #126d5f;
+  border-color: #1a6fb0;
+  background: #1a6fb0;
 }
 
 .reserve-button:hover:not(.is-disabled) {
-  border-color: #0b574d;
-  background: #0b574d;
+  border-color: #135d98;
+  background: #135d98;
 }
 
 .empty-block {
@@ -557,27 +557,27 @@ onMounted(reloadAll)
   gap: 3px;
   padding: 3px;
   border-radius: 8px;
-  background: #e8f2ef;
+  background: #e8edf2;
 }
 
 .record-tabs button {
   padding: 6px 12px;
   border: 0;
   border-radius: 6px;
-  color: #67837d;
+  color: #677583;
   font-size: 12px;
   background: transparent;
 }
 
 .record-tabs button.active {
-  color: #0d6558;
+  color: #0f5996;
   font-weight: 600;
   background: #fff;
-  box-shadow: 0 1px 4px rgba(29, 82, 70, 0.1);
+  box-shadow: 0 1px 4px rgba(28, 58, 83, 0.1);
 }
 
 .table-card {
-  border-color: #dce9e6;
+  border-color: #dce2e9;
   border-radius: 12px;
 }
 
@@ -586,11 +586,11 @@ onMounted(reloadAll)
 }
 
 .booking-table {
-  --el-table-border-color: #edf3f1;
-  --el-table-header-bg-color: #f4faf8;
-  --el-table-header-text-color: #426760;
-  --el-table-text-color: #315650;
-  --el-table-row-hover-bg-color: #f7fbfa;
+  --el-table-border-color: #edf0f3;
+  --el-table-header-bg-color: #f4f7fa;
+  --el-table-header-text-color: #425467;
+  --el-table-text-color: #314356;
+  --el-table-row-hover-bg-color: #f7f9fb;
   font-size: 13px;
 }
 
@@ -599,7 +599,7 @@ onMounted(reloadAll)
 }
 
 .muted-action {
-  color: #9aacaa;
+  color: #9aa3ac;
   font-size: 12px;
 }
 
