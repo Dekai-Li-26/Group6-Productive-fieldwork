@@ -2,7 +2,7 @@
 
 生产实习第六组最终项目。
 
-当前已经完成全组共用的基础框架：后端基础工程、登录与角色校验、数据库表和初始化数据、5 个实体及 Mapper；前端登录页、主布局、路由守卫、管理员端与用户端角色视图，以及组长负责的泳池预约模块、平卫贺负责的教练/救生员登记模块、封越珩负责的 AI 助手模块。管理员登录后进入管理首页，普通用户登录后进入泳池预约页；普通用户侧边栏只有“泳池预约、AI 助手”，管理员侧边栏还有“教练 / 救生员、后勤管理、管理首页”，顶部显示“管理端”。后勤管理模块由张雪松继续实现。
+当前已经完成全组共用的基础框架：后端基础工程、登录与角色校验、数据库表和初始化数据、5 个实体及 Mapper；前端登录页、主布局、路由守卫、管理员端与用户端角色视图，以及组长负责的泳池预约模块、平卫贺负责的教练/救生员登记模块、封越珩负责的 AI 助手模块、张雪松负责的后勤管理模块。管理员登录后进入管理首页，普通用户登录后进入泳池预约页；普通用户侧边栏只有“泳池预约、AI 助手”，管理员侧边栏还有“教练 / 救生员、后勤管理、管理首页”，顶部显示“管理端”。
 
 ## 目录结构
 
@@ -133,6 +133,20 @@ DELETE /api/staff/{id}
 
 证书状态分为有效、30 天内到期、已过期和无证书。详细说明见 [教练/救生员模块说明](docs/staff-module.md)，演示数据见 `database/staff-data.sql`。
 
+保洁任务与泳池灯源接口（全部仅管理员，统一返回 `Result`）：
+
+```text
+GET    /api/cleaning-tasks?poolId=&status=&page=&size=
+GET    /api/cleaning-tasks/pending?poolId=
+POST   /api/cleaning-tasks
+PUT    /api/cleaning-tasks/{id}
+PUT    /api/cleaning-tasks/{id}/complete
+DELETE /api/cleaning-tasks/{id}
+PUT    /api/pools/{id}/light            请求体 { "lightOn": true/false }
+```
+
+保洁状态只有 `PENDING`（待处理）和 `DONE`（已完成）；标记完成会记录完成时间，灯源状态保存在 `pool.light_on`，不连接真实设备。详细说明见 [后勤管理模块说明](docs/logistics-module.md)，演示数据见 `database/logistics-data.sql`。
+
 AI 助手接口（都需要登录，用户身份从 Session 获取）：
 
 ```text
@@ -159,10 +173,9 @@ AI 助手可正常聊天，并通过工具查询余量、我的预约、在岗�
   - `AdminHomeView.vue` 管理首页
   - `BookingView.vue` 泳池预约、余量查询、我的预约和管理员全部预约
   - `StaffView.vue` 教练/救生员登记、筛选、分页、证书状态和增删改
+  - `LogisticsView.vue` 后勤管理：保洁任务筛选分页、增删改、标记完成，5 个泳池灯源开关
   - `LoginView.vue` 登录
   - `AssistantView.vue` AI 助手（封越珩）：流式对话、工具调用记录、确认卡片、停止生成、清空上下文、历史恢复
-- 业务占位页：
-  - `LogisticsView.vue`（张雪松）
 - 路由：
   - `/login` 登录
   - `/admin` 管理首页（管理员）
@@ -193,9 +206,9 @@ AI 助手可正常聊天，并通过工具查询余量、我的预约、在岗�
 | 李德凯 | 泳池预约 | 已完成：泳池列表、余量、预约、我的预约、取消、管理员全部预约 |
 | 封越珩 | AI 助手 | 已完成：普通聊天流式输出、多轮对话、停止生成、清空上下文、工具调用（余量/我的预约/预约确认/取消确认/在岗/保洁）、确认卡片；见 [AI 助手模块说明](docs/ai-module.md) |
 | 平卫贺 | 教练/救生员 | 已完成：Staff CRUD、证书到期判断、在岗查询、筛选分页；已合并 PR #4 |
-| 张雪松 | 后勤 | 实现保洁任务 CRUD、灯源切换；替换 `LogisticsView` |
+| 张雪松 | 后勤 | 已完成：保洁任务 CRUD、筛选分页、标记完成、待处理查询、灯源切换和 `LogisticsView` |
 
-公共实体和 Mapper 已提供，剩余业务模块的 Service、Controller 和前端逻辑由各负责人继续补充。业务写操作必须用 `@AdminOnly` 保护管理员接口，并继续使用 `Result`、`BusinessException` 和统一异常处理。
+各业务模块均已实现，后续以联调测试、演示数据和缺陷修复为主。业务写操作继续使用 `@AdminOnly` 保护，并沿用 `Result`、`BusinessException` 和统一异常处理。
 
 ## 开发注意
 

@@ -9,3 +9,7 @@ export function getAllAvailability(date, slot) {
     params: { date, slot },
   })
 }
+
+export function updatePoolLight(id, lightOn) {
+  return http.put(`/api/pools/${id}/light`, { lightOn })
+}
