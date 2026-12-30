@@ -105,7 +105,10 @@ async function handleLogout() {
   flex-direction: column;
   padding: 24px 14px 18px;
   color: #d9eeea;
-  background: linear-gradient(180deg, #123f3b 0%, #0d302d 100%);
+  background:
+    radial-gradient(circle at 16% 5%, rgba(156, 230, 207, 0.18), transparent 25%),
+    linear-gradient(180deg, #123f3b 0%, #0d302d 100%);
+  box-shadow: 8px 0 28px rgba(10, 50, 45, 0.08);
 }
 
 .brand {
@@ -124,7 +127,8 @@ async function handleLogout() {
   color: #0f3935;
   font-size: 22px;
   font-weight: 700;
-  background: #9ce6cf;
+  background: linear-gradient(135deg, #c6f5e8 0%, #8edcc7 100%);
+  box-shadow: 0 8px 20px rgba(4, 40, 35, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .brand-name {
@@ -157,6 +161,7 @@ async function handleLogout() {
   margin-bottom: 6px;
   border-radius: 9px;
   font-size: 15px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
 .menu :deep(.el-menu-item:hover) {
@@ -164,14 +169,17 @@ async function handleLogout() {
 }
 
 .menu :deep(.el-menu-item.is-active) {
-  background: #1c6e62;
+  background: linear-gradient(90deg, rgba(31, 118, 105, 0.98), rgba(22, 94, 83, 0.9));
+  box-shadow: inset 3px 0 0 #9ce6cf, 0 8px 18px rgba(3, 35, 31, 0.16);
   font-weight: 600;
 }
 
 .aside-footer {
-  margin-top: auto;
-  padding: 18px 12px 0;
-  border-top: 1px solid rgba(181, 223, 213, 0.18);
+  margin: auto 4px 0;
+  padding: 14px 14px 13px;
+  border: 1px solid rgba(181, 223, 213, 0.16);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.045);
   color: #8ebdb6;
   font-size: 12px;
   line-height: 1.8;
@@ -187,8 +195,10 @@ async function handleLogout() {
   align-items: center;
   justify-content: space-between;
   height: 70px;
-  border-bottom: 1px solid #e0ece9;
-  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(211, 228, 224, 0.9);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 22px rgba(17, 65, 58, 0.045);
+  backdrop-filter: blur(12px);
 }
 
 .topbar-title {
@@ -232,7 +242,8 @@ async function handleLogout() {
   border-radius: 50%;
   color: #fff;
   font-weight: 700;
-  background: #1c7467;
+  background: linear-gradient(135deg, #2b8d7b, #145e53);
+  box-shadow: 0 5px 12px rgba(16, 79, 68, 0.18);
 }
 
 .user-meta {
@@ -252,7 +263,11 @@ async function handleLogout() {
 }
 
 .main-content {
-  padding: 26px 30px 36px;
-  background: #f2f7f6;
+  min-height: calc(100vh - 70px);
+  padding: 28px 30px 40px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(137, 220, 199, 0.16), transparent 28%),
+    radial-gradient(circle at 88% 10%, rgba(144, 190, 212, 0.1), transparent 25%),
+    linear-gradient(180deg, #f4faf8 0%, #eff7f5 60%, #eef6f4 100%);
 }
 </style>
